@@ -21,6 +21,42 @@ class LocalPagesTest {
     @MockBean LicenseService licenseService;
     @MockBean CloudRoutingService cloudRoutingService;
 
+    @Test void adminCanSeeSyncWithoutConfigurationAccess() throws Exception {
+        when(licenseService.evaluateForLogin(anyBoolean())).thenReturn(new LicenseService.LicenseGateResult(true, "OK", "OK"));
+        when(authService.findActiveUser("client-admin")).thenReturn(java.util.Optional.of(
+                new org.example.model.UserInfo("client-admin", "", "", RoleAccess.ADMIN, RoleAccess.CONFIG_PAGES, RoleAccess.CONFIG_PAGES)));
+        var session = new MockHttpSession();
+        session.setAttribute("username", "client-admin");
+        session.setAttribute("role", RoleAccess.ADMIN);
+        for (var page : java.util.List.of("/gemba-walk-config", "/gemba-kaizen-config", "/abnormality-reporting-config",
+                "/process-confirmation-config", "/settings?config=master-gemba-walk", "/pms-configuration")) {
+            mvc.perform(get(page).session(session)).andExpect(status().isOk())
+                    .andExpect(content().string(containsString("/js/data-sync.js")));
+        }
+        mvc.perform(get("/sync-configuration").session(session)).andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/kpi-dashboard"));
+    }
+
+    @Test void regularUserCanNavigateRegistersAndMastersWithoutLosingSession() throws Exception {
+        when(licenseService.evaluateForLogin(anyBoolean())).thenReturn(new LicenseService.LicenseGateResult(true, "OK", "OK"));
+        var permissions = java.util.Set.of(RoleAccess.PAGE_GEMBA_WALK_CONFIGURATION,
+                RoleAccess.PAGE_PROCESS_CONFIRMATION_CONFIGURATION, RoleAccess.PAGE_ABNORMALITY_TRACKER_CONFIGURATION);
+        when(authService.findActiveUser("navigation-user")).thenReturn(java.util.Optional.of(
+                new org.example.model.UserInfo("navigation-user", "", "", RoleAccess.USER, permissions, java.util.Set.of())));
+        var session = new MockHttpSession();
+        session.setAttribute("username", "navigation-user");
+        session.setAttribute("role", RoleAccess.USER);
+        for (int visit = 0; visit < 2; visit++) {
+            for (var page : java.util.List.of("/settings?config=master-gemba-walk", "/process-confirmation-config",
+                    "/gemba-walk-config", "/abnormality-reporting-config", "/settings?config=master-process")) {
+                mvc.perform(get(page).session(session)).andExpect(status().isOk())
+                        .andExpect(content().string(not(containsString("/js/data-sync.js"))))
+                        .andExpect(request().sessionAttribute("username", "navigation-user"));
+            }
+        }
+        org.junit.jupiter.api.Assertions.assertFalse(session.isInvalid());
+    }
+
     @Test void localPagesRenderWithTheSameFullMenu() throws Exception {
         when(licenseService.evaluateForLogin(anyBoolean())).thenReturn(new LicenseService.LicenseGateResult(true, "OK", "OK"));
         when(authService.isSyncConfigurationUser(anyString(), anyString())).thenReturn(true);

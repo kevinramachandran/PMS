@@ -54,6 +54,7 @@ public class AuthInterceptor implements HandlerInterceptor {
 
         boolean syncConfigurationUser = authService.isSyncConfigurationUser(username, role);
         request.setAttribute("syncConfigurationUser", syncConfigurationUser);
+        request.setAttribute("canRunSync", syncConfigurationUser || RoleAccess.isAdmin(role));
         if (session != null) {
             session.setAttribute("syncConfigurationUser", syncConfigurationUser);
         }

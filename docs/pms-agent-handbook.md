@@ -57,6 +57,8 @@ For a focused page check:
 
 Use `.\gradlew.bat bootRun` for development only after selecting appropriate process configuration and a development database. Package launchers load `config/brewery-pms.env`; do not assume `bootRun` loads that file automatically. Never assume a previously started local process runs a newly rebuilt JAR.
 
+For local packaged runs, copy the verified JAR into a version-specific directory under `dist/runtime/` before launching it. Do not run from `dist/brewery-pms-be-2.0.0.jar` while building: `copyJar` replaces that file, and a JVM already using it can fail later with class-loading errors and HTTP 500 responses. Confirm the listening PID, working directory, variant, and JAR checksum before switching versions. Stop only the identified process, preserve database/configuration and upload paths, then check readiness. A restart invalidates in-memory login sessions. On 12 October, port 165 was switched from the stale cloud process to the verified on-premises JAR in `dist/runtime/onprem-ffbe904/app.jar`; recheck the live process rather than assuming this remains current.
+
 On Windows, output is isolated under `%LOCALAPPDATA%/<root-project-name>-<worktree-path-hash>/gradle-build`. Do not restore the old shared output directory: it could mix classes/resources from the two sources. `bootJar` finalizes `copyJar`, producing `dist/brewery-pms-be-2.0.0.jar` with current default properties. If `appVersion` or `appJarName` changes, update packaging paths accordingly.
 
 Current on-premises helpers:
