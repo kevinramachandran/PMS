@@ -104,3 +104,30 @@ test('master subpages mount only the header sync, while report pages retain thei
     assert.equal(mounted.length, 1);
     assert.equal(mounted[0][1], 'gemba-walk');
 });
+
+test('CarlEX mounts Sync beside footer Download, not beside the top Add control', () => {
+    const listeners = new Map();
+    const element = () => ({ className: '', hidden: false, dataset: {}, setAttribute() {},
+        classList: { add() {}, contains: () => false }, addEventListener(event, fn) { listeners.set(this.className + event, fn); } });
+    const footer = { children: [], classList: {add() {}}, querySelector: () => null,
+        appendChild(button) { this.children.push(button); } };
+    const toolbar = { appendChild() { assert.fail('Sync must not use the toolbar'); } };
+    const host = { querySelector: selector => selector === '.report-page-actions-footer' ? footer : toolbar };
+    const panel = { querySelector: () => element() };
+    const context = { document: { createElement: () => ({ ...element(), querySelector: selector => selector === '.data-sync-panel' ? panel : element() }),
+        body: { appendChild() {} }, querySelector: () => { assert.fail('Header fallback must not be used'); }, addEventListener() {} } };
+    loadFunction('mount', context);
+    context.mount(host, 'process-confirmation');
+    assert.equal(footer.children.length, 1);
+    assert.equal(footer.children[0].className, 'issue-add-button');
+});
+
+test('CarlEX has one register and Download follows the table in the same footer layout as Abnormality', () => {
+    const template = fs.readFileSync(path.join(__dirname, '../../main/resources/templates/process-confirmation-config.html'), 'utf8');
+    for (const id of ['carlexRecordsBody', 'carlexAddBtn', 'carlexExportBtn']) {
+        assert.equal((template.match(new RegExp('id="' + id + '"', 'g')) || []).length, 1, id + ' must be unique');
+    }
+    assert.equal((template.match(/class="content-area"/g) || []).length, 1);
+    assert.ok(template.indexOf('id="carlexExportBtn"') > template.indexOf('</table>'));
+    assert.match(template, /report-page-actions report-page-actions-footer[\s\S]*?id="carlexExportBtn"/);
+});

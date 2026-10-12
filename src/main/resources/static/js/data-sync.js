@@ -21,7 +21,7 @@
             '<div class="data-sync-actions"><button type="button" data-requires-edit="true" class="data-sync-button data-sync-run"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Sync now</button>' +
             '<button type="button" class="data-sync-button data-sync-ok" hidden>OK</button>' +
             '<button type="button" class="data-sync-button data-sync-cancel">Cancel</button></div></section>';
-        const reportActions = host.querySelector('.report-page-actions');
+        const reportActions = host.querySelector('.report-page-actions-footer') || host.querySelector('.report-page-actions');
         const target = reportActions || document.querySelector('.top-header .header-right');
         if (reportActions) trigger.className = 'issue-add-button';
         if (!existingTrigger) {
