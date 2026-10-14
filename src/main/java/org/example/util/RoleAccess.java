@@ -188,6 +188,10 @@ public final class RoleAccess {
             }
 
             String normalized = page.trim().toUpperCase(Locale.ROOT);
+            // The old Findings page redirects to Reporting; preserve its existing grants.
+            if (PAGE_GEMBA_WALK_FINDINGS.equals(normalized)) {
+                sanitized.add(PAGE_GEMBA_WALK_REPORTING);
+            }
             if (LEGACY_PAGE_SETTINGS.equals(normalized)) {
                 sanitized.addAll(LEGACY_SETTINGS_EQUIVALENT_PAGES);
                 continue;

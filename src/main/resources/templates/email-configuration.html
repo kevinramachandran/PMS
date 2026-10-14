@@ -214,7 +214,7 @@
     <script src="/js/email-configuration.js?v=20261012-api-sync"></script>
     <img src="/images/solvex-logo.png" class="solvex-watermark" alt="SolveX Watermark">
     <script src="/js/ui-shell.js?v=20261012-api-sync"></script>
-<script src="/js/data-sync.js?v=20261012-api-sync"></script>
+<script th:if="${canRunSync}" src="/js/data-sync.js?v=20261014-page-access"></script>
 </body>
 </html>
 

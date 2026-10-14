@@ -4,7 +4,6 @@
         const trigger = existingTrigger || document.createElement('button');
         if (!existingTrigger) {
             trigger.type = 'button';
-            trigger.dataset.requiresEdit = 'true';
             trigger.className = 'data-sync-trigger';
             trigger.innerHTML = '<i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Sync';
         }
@@ -18,7 +17,7 @@
             '<p class="data-sync-copy">Imports cloud data using its IDs. Matching local records are replaced, missing IDs are added, and other local records are kept.</p>' +
             '<div class="data-sync-progress-track"><div class="data-sync-progress-bar"></div></div>' +
             '<p class="data-sync-status" role="status" aria-live="polite">Ready to sync.</p>' +
-            '<div class="data-sync-actions"><button type="button" data-requires-edit="true" class="data-sync-button data-sync-run"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Sync now</button>' +
+            '<div class="data-sync-actions"><button type="button" class="data-sync-button data-sync-run"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Sync now</button>' +
             '<button type="button" class="data-sync-button data-sync-ok" hidden>OK</button>' +
             '<button type="button" class="data-sync-button data-sync-cancel">Cancel</button></div></section>';
         const reportActions = host.querySelector('.report-page-actions-footer') || host.querySelector('.report-page-actions');
@@ -55,6 +54,10 @@
         const request = async (url, options) => {
             const response = await fetch(url, options);
             const data = await response.json().catch(() => ({}));
+            if (response.status === 401) throw new Error(data.code === 'SESSION_INVALID'
+                ? data.message : 'Your session has expired. Please sign in again, then retry sync.');
+            if (response.status === 403) throw new Error(data.message && data.message !== 'Forbidden'
+                ? data.message : 'Your account does not have permission to run sync. Contact your administrator.');
             if (!response.ok) throw new Error(data.message || 'Sync request failed.');
             return data;
         };

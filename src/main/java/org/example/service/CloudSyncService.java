@@ -276,7 +276,9 @@ public class CloudSyncService {
             if (ex instanceof InterruptedException) Thread.currentThread().interrupt();
             log.error("Cloud sync run {} failed: {}", config.getLastRunAt(), ex.getMessage(), ex);
             config.setLastStatus("ERROR");
-            config.setLastMessage("Sync could not be completed. Check the connection and try again.");
+            config.setLastMessage(ex instanceof SyncSecretService.SyncPasswordException
+                    ? "The saved cloud password cannot be read. Ask your system administrator to re-enter it in Sync Configuration and save, then retry sync."
+                    : "Sync could not be completed. Check the connection and try again.");
         } finally {
             try { repository.save(config); }
             finally { running.set(false); }

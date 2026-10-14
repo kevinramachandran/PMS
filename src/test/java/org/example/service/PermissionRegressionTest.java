@@ -132,4 +132,41 @@ class PermissionRegressionTest {
         assertFalse(interceptor.preHandle(request("/settings?config=info-portal", "GET", Set.of("INFO_PORTAL_VIEW"), Set.of(), "USER"), new MockHttpServletResponse(), new Object()));
         assertFalse(interceptor.preHandle(request("/kpi-dashboard", "GET", Set.of(), Set.of(), "USER"), new MockHttpServletResponse(), new Object()));
     }
+
+    @Test void eachSinglePermissionHasAnAccessibleLandingPage() throws Exception {
+        for (String key : RoleAccess.CONFIG_PAGES) {
+            String path = org.example.util.LandingPages.forUser("USER", Set.of(key));
+            var req = request(path, "GET", Set.of(key), Set.of(), "USER");
+            assertTrue(interceptor.preHandle(req, new MockHttpServletResponse(), new Object()), key + " -> " + path);
+        }
+    }
+
+    @Test void dashboardAndForbiddenPagesRecoverToAnAssignedPage() throws Exception {
+        for (String path : List.of("/kpi-dashboard", "/pms-configuration")) {
+            var response = new MockHttpServletResponse();
+            assertFalse(interceptor.preHandle(request(path, "GET", Set.of("ISSUE_BOARD_CONFIGURATION"), Set.of(), "USER"), response, new Object()));
+            assertEquals("/issue-board", response.getRedirectedUrl());
+        }
+        var response = new MockHttpServletResponse();
+        assertFalse(interceptor.preHandle(request("/kpi-dashboard", "GET", Set.of(), Set.of(), "USER"), response, new Object()));
+        assertEquals("/access-unavailable", response.getRedirectedUrl());
+    }
+
+    @Test void missingAndRevokedSessionsReturnUsableApiErrors() throws Exception {
+        var missing = new MockHttpServletResponse();
+        assertFalse(interceptor.preHandle(new MockHttpServletRequest("GET", "/api/cloud-sync/status"), missing, new Object()));
+        assertEquals(401, missing.getStatus());
+        assertTrue(missing.getContentAsString().contains("SESSION_EXPIRED"));
+        var req = request("/api/cloud-sync/status", "GET", Set.of(), Set.of(), "ADMIN");
+        when(auth.findActiveUser("test-user")).thenReturn(Optional.empty());
+        var revoked = new MockHttpServletResponse();
+        assertFalse(interceptor.preHandle(req, revoked, new Object()));
+        assertEquals(401, revoked.getStatus());
+        assertTrue(revoked.getContentAsString().contains("SESSION_INVALID"));
+        var page = request("/issue-board", "GET", Set.of(), Set.of(), "USER");
+        when(auth.findActiveUser("test-user")).thenReturn(Optional.empty());
+        var redirect = new MockHttpServletResponse();
+        assertFalse(interceptor.preHandle(page, redirect, new Object()));
+        assertEquals("/pms-login?sessionExpired=true", redirect.getRedirectedUrl());
+    }
 }

@@ -75,6 +75,9 @@
             }
 
             const loginParams = new URLSearchParams(window.location.search);
+            if (loginParams.get('sessionExpired') === 'true') {
+                showError('Your session is no longer valid. Please sign in again.');
+            }
             const licenseBlockedCode = (loginParams.get('licenseBlocked') || '').trim();
             if (licenseBlockedCode) {
                 if (licenseBlockedCode === 'LICENSE_EXPIRED') {

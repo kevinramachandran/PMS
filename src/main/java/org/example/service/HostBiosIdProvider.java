@@ -12,12 +12,20 @@ import java.util.concurrent.TimeUnit;
 
 @Component
 public class HostBiosIdProvider {
+    private Optional<String> cachedBiosId = Optional.empty();
 
-    public Optional<String> getBiosId() {
+    public synchronized Optional<String> getBiosId() {
+        // Hardware identity is stable for this process. Serialize the first lookup so
+        // concurrent page requests do not launch competing five-second CIM processes.
+        // Failed lookups are not cached: a later request can recover.
+        if (cachedBiosId.isEmpty()) cachedBiosId = normalize(readHostBiosId());
+        return cachedBiosId;
+    }
+
+    String readHostBiosId() {
         String osName = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
-        String value = osName.contains("win") ? readWindowsBiosId()
+        return osName.contains("win") ? readWindowsBiosId()
                 : osName.contains("linux") ? readLinuxBiosId() : "";
-        return normalize(value);
     }
 
     private String readWindowsBiosId() {

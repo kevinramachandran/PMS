@@ -6,6 +6,22 @@ const vm = require('node:vm');
 
 const script = fs.readFileSync(path.join(__dirname, '../../main/resources/static/js/data-sync.js'), 'utf8');
 
+test('sync distinguishes expired sessions, denied access and server failures', async () => {
+    const start = script.indexOf('        const request = async');
+    const end = script.indexOf('        async function refreshStatus', start);
+    for (const scenario of [
+        { status: 401, data: { message: 'Unauthorized' }, expected: /session has expired/ },
+        { status: 401, data: { code: 'SESSION_INVALID', message: 'Account no longer active' }, expected: /Account no longer active/ },
+        { status: 403, data: { message: 'Forbidden' }, expected: /does not have permission/ },
+        { status: 403, data: { message: 'License has expired' }, expected: /License has expired/ },
+        { status: 500, data: {}, expected: /Sync request failed/ }
+    ]) {
+        const context = { fetch: async () => ({ ok: false, status: scenario.status, json: async () => scenario.data }) };
+        vm.runInNewContext(script.slice(start, end) + '\nthis.request = request;', context);
+        await assert.rejects(context.request('/api/cloud-sync/status'), scenario.expected);
+    }
+});
+
 function loadFunction(name, context) {
     const start = script.indexOf('    function ' + name + '(');
     const end = script.indexOf('\n    function ', start + 1);

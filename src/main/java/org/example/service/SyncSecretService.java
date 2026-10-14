@@ -13,6 +13,11 @@ import java.util.Base64;
 
 @Service
 public class SyncSecretService {
+    public static class SyncPasswordException extends IllegalStateException {
+        public SyncPasswordException(Throwable cause) {
+            super("Stored sync password cannot be decrypted with the current APP_SYNC_SECRET. Restore the original secret or enter the cloud password again in Sync Configuration and save it.", cause);
+        }
+    }
     private final byte[] key;
     private final SecureRandom random = new SecureRandom();
 
@@ -46,7 +51,7 @@ public class SyncSecretService {
             cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key, "AES"), new GCMParameterSpec(128, iv));
             return new String(cipher.doFinal(encrypted), StandardCharsets.UTF_8);
         } catch (Exception ex) {
-            throw new IllegalStateException("Stored sync password cannot be decrypted with the current APP_SYNC_SECRET. Restore the original secret or enter the cloud password again in Sync Configuration and save it.", ex);
+            throw new SyncPasswordException(ex);
         }
     }
 }

@@ -13,6 +13,24 @@ import static org.mockito.Mockito.*;
 
 class CloudSyncServiceTest {
     @TempDir Path temp;
+    @Test void changedEncryptionSecretReportsRecoveryWithoutImportingAnything() throws Exception {
+        var original = new SyncSecretService("original-test-secret");
+        var config = new SyncConfiguration();
+        config.setCloudUrl("http://127.0.0.1:1");
+        config.setCloudUsername("sync-admin");
+        config.setEncryptedCloudPassword(original.encrypt("test-password"));
+        config.setDatasets("users");
+        var repository = mock(SyncConfigurationRepository.class);
+        when(repository.findAll()).thenReturn(java.util.List.of(config));
+        when(repository.save(any())).thenAnswer(call -> call.getArgument(0));
+        var dataSync = mock(DataSyncService.class);
+        var service = new CloudSyncService(repository, new SyncSecretService("changed-test-secret"), dataSync, new ObjectMapper());
+        service.runNow();
+        assertEquals("ERROR", config.getLastStatus());
+        assertTrue(config.getLastMessage().contains("re-enter"));
+        assertFalse(config.getLastMessage().contains("test-password"));
+        verifyNoInteractions(dataSync);
+    }
     @Test void largePushIsSplitWithoutDroppingRecordsAndFindsAllImageFields() throws Exception {
         var mapper = new ObjectMapper();
         var service = new CloudSyncService(mock(SyncConfigurationRepository.class), mock(SyncSecretService.class), mock(DataSyncService.class), mapper);

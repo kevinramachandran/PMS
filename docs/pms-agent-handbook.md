@@ -29,6 +29,10 @@ Use `git worktree list`, `git branch --show-current`, and `git status --short` t
 
 ## Version-aware development
 
+On-premises access follow-up (14 October 2026): see `docs/onprem-access-audit-20261014.md` for separate customer/development instance findings and pending deployment work. On-premises now shares permission-aware login/denied-page landing selection and derives its default session-cookie suffix from the effective server port. These changes are running only in the local port-166 test instance; they have not been ported to cloud or deployed to the public customer server. Do not confuse the public customer's legacy CSV import error with the development instance's encrypted-password failure.
+
+The user subsequently clarified that normal users as well as Admins need Sync from their permitted pages. On-premises normal users can trigger explicit page datasets, with fresh page-access checks; credential configuration and peer exports remain restricted. BIOS identity is cached after a successful read to prevent concurrent CIM timeouts from invalidating sessions. The isolated Priya test instance is on loopback port 166; preserve its database when replacing its JAR and do not mistake it for port 165 or the customer's public server.
+
 For a change requested in both versions, inspect each implementation, apply compatible edits to each, and build/test each independently. Do not assume identical source or features. Preserve cloud-specific configuration and on-premises licensing/synchronization behavior.
 
 The normal sync run must use structured JSON records through `/api/cloud-sync/data/{dataset}` and `applyJsonSnapshots`, with optional report pushes through `/api/cloud-sync/push`. It must not fetch CSV exports or stage CSV files for normal API pulls. Legacy/manual CSV helpers can remain for compatibility; their presence alone does not prove the active sync flow is CSV-based. Check the actual run method and execute the HTTP sync regression tests. Validate the embedded release classes, not just source strings.

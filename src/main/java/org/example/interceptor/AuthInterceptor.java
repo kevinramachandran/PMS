@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpSession;
 import org.example.service.AuthService;
 import org.example.service.LicenseService;
 import org.example.util.RoleAccess;
+import org.example.util.SyncAccess;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
@@ -41,7 +42,13 @@ public class AuthInterceptor implements HandlerInterceptor {
             var currentUser = authService.findActiveUser(username);
             if (currentUser.isEmpty()) {
                 session.invalidate();
-                response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+                if (path.startsWith("/api/")) {
+                    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                    response.setContentType("application/json");
+                    response.getWriter().write("{\"status\":\"error\",\"code\":\"SESSION_INVALID\",\"message\":\"Your account is no longer active on this server. Please sign in again or contact your administrator.\"}");
+                } else {
+                    response.sendRedirect(request.getContextPath() + "/pms-login?sessionExpired=true");
+                }
                 return false;
             }
             var user = currentUser.get();
@@ -53,8 +60,11 @@ public class AuthInterceptor implements HandlerInterceptor {
         }
 
         boolean syncConfigurationUser = authService.isSyncConfigurationUser(username, role);
+        Set<String> syncViews = new java.util.HashSet<>(extractPermissions(session, "viewPermissions"));
+        syncViews.addAll(extractPermissions(session, "editPermissions"));
         request.setAttribute("syncConfigurationUser", syncConfigurationUser);
-        request.setAttribute("canRunSync", syncConfigurationUser || RoleAccess.isAdmin(role));
+        request.setAttribute("canRunSync", username != null && (syncConfigurationUser || RoleAccess.isAdmin(role)
+                || SyncAccess.canSyncPage(role, syncViews, resolveProtectedPageKey(request))));
         if (session != null) {
             session.setAttribute("syncConfigurationUser", syncConfigurationUser);
         }
@@ -69,7 +79,7 @@ public class AuthInterceptor implements HandlerInterceptor {
             if (path.startsWith("/api/") && !path.startsWith("/api/auth/")) {
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                 response.setContentType("application/json");
-                response.getWriter().write("{\"status\":\"error\",\"message\":\"Unauthorized\"}");
+                response.getWriter().write("{\"status\":\"error\",\"code\":\"SESSION_EXPIRED\",\"message\":\"Your session has expired. Please sign in again.\"}");
                 return false;
             }
 
@@ -91,9 +101,23 @@ public class AuthInterceptor implements HandlerInterceptor {
                     || (path.startsWith("/api/cloud-sync/data/") && "GET".equals(request.getMethod()))
                     || (path.equals("/api/cloud-sync/push") && "POST".equals(request.getMethod()))
                     || (path.startsWith("/api/cloud-sync/attachments/") && Set.of("GET", "PUT").contains(request.getMethod()));
-            if (!syncConfigurationUser && !(syncExecution && RoleAccess.isAdmin(role))) {
+            boolean pageUserSync = (path.equals("/api/cloud-sync/run") && "POST".equals(request.getMethod())
+                    && SyncAccess.canRunSelection(role, syncViews, request.getParameter("dataset")))
+                    || (path.equals("/api/cloud-sync/status") && "GET".equals(request.getMethod())
+                    && SyncAccess.canReadStatus(role, syncViews));
+            if (!syncConfigurationUser && !(syncExecution && RoleAccess.isAdmin(role)) && !pageUserSync) {
                 denyAccess(request, response);
                 return false;
+            }
+            if (pageUserSync && !syncConfigurationUser && !RoleAccess.isAdmin(role)) {
+                var gate = licenseService.evaluateForLogin(authService.isLicenseBypassUser(username));
+                if (!gate.allowed()) {
+                    response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                    response.setContentType("application/json");
+                    response.getWriter().write(new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(
+                            java.util.Map.of("status", "error", "message", gate.message(), "code", gate.code())));
+                    return false;
+                }
             }
             // Sync pages need the same fresh menu permissions as every other page.
             applyNavigationSessionAttributes(session, role,
@@ -141,7 +165,7 @@ public class AuthInterceptor implements HandlerInterceptor {
         Set<String> editPermissions = extractPermissions(session, "editPermissions");
         applyNavigationSessionAttributes(session, role, viewPermissions, editPermissions);
         if (path.equals("/kpi-dashboard") && !Boolean.TRUE.equals(session.getAttribute("canViewKpiDashboard"))) {
-            response.sendError(HttpServletResponse.SC_FORBIDDEN);
+            denyAccess(request, response);
             return false;
         }
         String protectedPageKey = resolveProtectedPageKey(request);
@@ -485,7 +509,11 @@ public class AuthInterceptor implements HandlerInterceptor {
             return;
         }
 
-        response.sendRedirect(request.getContextPath() + "/kpi-dashboard");
+        HttpSession session = request.getSession(false);
+        String role = session == null ? null : (String) session.getAttribute("role");
+        Set<String> pages = new java.util.HashSet<>(extractPermissions(session, "viewPermissions"));
+        pages.addAll(extractPermissions(session, "editPermissions"));
+        response.sendRedirect(request.getContextPath() + org.example.util.LandingPages.forUser(role, pages));
     }
 
     private boolean canAccessReadPage(String role, Set<String> viewPermissions, Set<String> editPermissions, String pageKey, String path) {

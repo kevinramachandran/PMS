@@ -36,8 +36,8 @@ class InstanceConfigurationTest {
         assertEquals("update", test.getProperty("spring.jpa.hibernate.ddl-auto"));
         assertEquals("8081", client.getProperty("server.port"));
         assertEquals("8082", test.getProperty("server.port"));
-        assertEquals("PMS_SESSION_8081", client.getProperty("server.servlet.session.cookie.name"));
-        assertEquals("PMS_SESSION_8082", test.getProperty("server.servlet.session.cookie.name"));
+        assertEquals("PMS_ONPREM_SESSION_8081", client.getProperty("server.servlet.session.cookie.name"));
+        assertEquals("PMS_ONPREM_SESSION_8082", test.getProperty("server.servlet.session.cookie.name"));
     }
 
     @Test void explicitUrlAndCookieOverridesRemainSupported() throws Exception {

@@ -50,7 +50,7 @@ class LocalPagesTest {
             for (var page : java.util.List.of("/settings?config=master-gemba-walk", "/process-confirmation-config",
                     "/gemba-walk-config", "/abnormality-reporting-config", "/settings?config=master-process")) {
                 mvc.perform(get(page).session(session)).andExpect(status().isOk())
-                        .andExpect(content().string(not(containsString("/js/data-sync.js"))))
+                        .andExpect(content().string(containsString("/js/data-sync.js")))
                         .andExpect(request().sessionAttribute("username", "navigation-user"));
             }
         }

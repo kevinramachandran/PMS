@@ -14,7 +14,13 @@ public class WebController {
 
     @GetMapping("/home")
     public String homePage() {
-        return "home";
+        return "redirect:/kpi-dashboard";
+    }
+
+    @GetMapping("/access-unavailable")
+    public String accessUnavailable(Model model) {
+        return placeholderView(model, "No pages assigned",
+                "You are signed in, but no pages are assigned to your account. Contact your administrator to update your access.");
     }
 
     @GetMapping("/kpi-dashboard")
