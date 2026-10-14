@@ -52,7 +52,9 @@ function validateVisual(review, states, config, evidenceRoot) {
   if (Date.parse(review.reviewedAt) > Date.now() + 300000) throw new Error('Visual review cannot be future-dated');
   for (const variant of Object.keys(config.variants)) {
     if (review.commits?.[variant] !== states[variant].commit) throw new Error(`Visual review commit mismatch: ${variant}`);
-    for (const page of config.visualPages) for (const width of config.visualWidths) {
+    const widths = config.variants[variant].visualWidths ?? config.visualWidths;
+    if (!Array.isArray(widths) || !widths.length || widths.some(width => !Number.isInteger(width) || width <= 0)) throw new Error(`Invalid visual widths: ${variant}`);
+    for (const page of config.visualPages) for (const width of widths) {
       const matches = (review.results || []).filter(row => row.variant === variant && row.page === page && row.width === width);
       if (matches.length !== 1 || config.visualChecks.some(check => matches[0][check] !== 'pass')) throw new Error(`Mobile/desktop review incomplete: ${variant}/${page}/${width}`);
       const row = matches[0];

@@ -56,6 +56,17 @@ test('visual evidence must exist, match hashes and remain within evidence folder
  const escaped=structuredClone(review);escaped.results[0].screenshots[0].path='../outside.png';assert.throws(()=>validateVisual(escaped,states,config,root),/inside/);
  write(root,'form.png','changed');assert.throws(()=>validateVisual(review,states,config,root),/Invalid or changed screenshot/);
 });
+
+test('desktop-only onprem scope retains cloud mobile and rejects empty review matrices',t=>{
+ const root=fixture(t),{config,states,review}=visualFixture(root);
+ config.variants.onprem.visualWidths=[1440];
+ review.results=review.results.filter(row=>row.variant!=='onprem'||row.width===1440);
+ validateVisual(review,states,config,root);
+ const missing=structuredClone(review);missing.results=missing.results.filter(row=>!(row.variant==='cloud'&&row.width===375));
+ assert.throws(()=>validateVisual(missing,states,config,root),/incomplete/);
+ config.variants.onprem.visualWidths=[];
+ assert.throws(()=>validateVisual(review,states,config,root),/Invalid visual widths/);
+});
 test('no skip-checks or force-release options',()=>{
  assert.throws(()=>parseArgs(['release','--skip-tests','true']),/Invalid argument/);
  assert.throws(()=>parseArgs(['release','--force','true']),/Invalid argument/);

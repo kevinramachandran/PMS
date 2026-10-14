@@ -110,3 +110,5 @@ Packaging is not deployment. Do not claim the cloud server or an installed Windo
 ## Maintaining this agent context
 
 Keep `AGENTS.md` and this handbook in both active worktrees. Update the branch/path map when it changes and record whether a feature is shared or version-specific. Keep secrets out of agent guidance. Existing `.agent.md` describes a general backend helper; this handbook supplies the PMS-specific cross-version context.
+
+Release scope clarification (14 October 2026): the user requested no on-premises mobile layout changes and explicitly approved desktop-only on-premises release validation. The release matrix requires 1440px on-premises and 375/768/1440px cloud. Existing on-premises phone table header/card layout defects remain out of scope; do not describe them as fixed or passed.
