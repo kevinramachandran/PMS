@@ -1,0 +1,177 @@
+/* Training Compliance presentation only; data and actions retain their existing behavior. */
+body.training-schedule-iris {
+    --iris-green: #08783e;
+    --iris-green-dark: #07582f;
+    --iris-line: #dce6df;
+    --iris-ink: #263a32;
+    --iris-muted: #586d61;
+    --iris-workspace: #f5f7f9;
+    --sidebar-width: 260px;
+    /* Match KPI Dashboard's scale instead of the legacy 90% page zoom. */
+    zoom: 1;
+    background: var(--iris-workspace) !important;
+    color: var(--iris-ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+body.training-schedule-iris .sidebar {
+    background: linear-gradient(180deg, #0f2f1f, #0a1f15) !important;
+    border-right: 1px solid #234b35;
+    box-shadow: none !important;
+    scrollbar-color: #c5d3cb transparent;
+}
+body.training-schedule-iris .sidebar-header {
+    padding: 20px 18px !important;
+    border-bottom: 1px solid #345343 !important;
+}
+body.training-schedule-iris .sidebar-logo {
+    width: 100% !important;
+    height: 118px !important;
+    padding: 0 !important;
+}
+body.training-schedule-iris .sidebar.collapsed .sidebar-logo {
+    width: 54px !important;
+    height: 54px !important;
+    padding: 8px !important;
+}
+body.training-schedule-iris .sidebar .nav-item {
+    min-height: 46px !important;
+    color: #d7e3dc;
+    font-size: 14px;
+    font-weight: 600;
+}
+body.training-schedule-iris .sidebar .nav-item:hover {
+    background: #194c31;
+    color: #fff;
+    transform: none;
+}
+body.training-schedule-iris .sidebar .nav-item.active {
+    background: #16a34a;
+    color: #fff;
+    border-left-color: #4ade80;
+    box-shadow: none;
+}
+body.training-schedule-iris .sidebar .nav-item i { color: inherit; }
+body.training-schedule-iris .sidebar .nav-parent {
+    border-top: 1px solid #345343 !important;
+    margin-top: 12px !important;
+    padding-top: 12px !important;
+}
+body.training-schedule-iris .sidebar .nav-children,
+body.training-schedule-iris .sidebar-footer { background: transparent; }
+body.training-schedule-iris .sidebar-footer { border-top: 1px solid #345343; }
+body.training-schedule-iris .pms-mobile-nav-close { color: #fff; }
+body.training-schedule-iris .main-content { min-width: 0; background: var(--iris-workspace); }
+body.training-schedule-iris .top-header {
+    min-height: 76px !important;
+    height: auto !important;
+    padding: 14px 22px !important;
+    gap: 16px !important;
+    background: #fff !important;
+    border-bottom: 1px solid var(--iris-line) !important;
+    box-shadow: none !important;
+}
+body.training-schedule-iris .top-header h1 { font-size: 20px !important; font-weight: 650; }
+body.training-schedule-iris .header-left,
+body.training-schedule-iris .header-right { gap: 12px; }
+body.training-schedule-iris #hamburger {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    background: #fff;
+    border: 1px solid var(--iris-line);
+    border-radius: 9px;
+}
+body.training-schedule-iris .pms-profile-btn {
+    min-height: 42px;
+    border: 1px solid #d3ded7;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--iris-ink);
+    font-family: inherit;
+    font-size: 14px;
+}
+body.training-schedule-iris .pms-profile-menu {
+    border: 1px solid var(--iris-line);
+    border-radius: 10px;
+    box-shadow: 0 10px 32px #193c241a;
+}
+body.training-schedule-iris :is(a, button, input, select, [tabindex]):focus-visible {
+    outline: 3px solid #43a76c;
+    outline-offset: 3px;
+}
+body.training-schedule-iris .content-area { padding: 20px !important; min-width: 0; }
+body.training-schedule-iris .header-right { flex-wrap: wrap; justify-content: flex-end; }
+body.training-schedule-iris .pdf-export-btn {
+    min-height: 40px; padding: 9px 14px; border: 1px solid var(--iris-green);
+    border-radius: 8px; background: var(--iris-green); color: #fff;
+    font: 600 13px "Segoe UI", Arial, sans-serif; white-space: nowrap;
+}
+body.training-schedule-iris .pdf-export-btn:hover { background: var(--iris-green-dark); }
+body.training-schedule-iris button:disabled { opacity: .6; cursor: not-allowed; }
+
+body.training-schedule-iris .header-center { gap: 10px; min-width: 0; }
+body.training-schedule-iris .header-filter-label { color: var(--iris-muted); font-size: 12px; font-weight: 650; }
+body.training-schedule-iris .training-month-picker { width: 190px; max-width: 100%; }
+body.training-schedule-iris .training-month-picker input[type="month"] {
+    min-height: 42px; border: 1px solid #cddbd2; border-radius: 8px;
+    padding: 9px 12px; font: 600 14px "Segoe UI", Arial, sans-serif; color: var(--iris-ink);
+}
+body.training-schedule-iris input:disabled { opacity: .6; cursor: not-allowed; }
+body.training-schedule-iris .ts-card {
+    border: 1px solid var(--iris-line); border-radius: 12px;
+    box-shadow: 0 2px 8px #173a240a; background: #fff; min-width: 0;
+}
+body.training-schedule-iris .ts-table-wrap {
+    width: 100%; overflow: auto; max-height: min(680px, calc(100vh - 230px));
+    scrollbar-color: #90ad9a #edf3ef;
+}
+body.training-schedule-iris .ts-table { width: 100%; min-width: 1460px !important; table-layout: auto; }
+body.training-schedule-iris .ts-table thead th {
+    position: sticky; top: 0; background: #0b6b2e !important; color: #fff !important;
+    border-color: #1b7c40; font-size: 12px; line-height: 1.4; padding: 15px 12px;
+    white-space: nowrap !important; overflow-wrap: normal; word-break: normal; text-align: left;
+}
+body.training-schedule-iris .ts-table thead th:is(.sortable,.pms-global-sortable) { padding-right: 30px !important; }
+body.training-schedule-iris .ts-table thead th:is(.sortable,.pms-global-sortable)::after { right: 11px; width: 8px; font-size: 10px; }
+body.training-schedule-iris .ts-table thead th:is(.sortable,.pms-global-sortable):hover { background: #07582f !important; }
+body.training-schedule-iris .ts-table tbody td {
+    padding: 14px 12px; border-color: #e2e9e5; color: var(--iris-ink);
+    font-size: 13px; line-height: 1.5; white-space: normal; overflow-wrap: break-word; word-break: normal;
+}
+body.training-schedule-iris .ts-table tbody td:nth-child(5),
+body.training-schedule-iris .ts-status-pill { white-space: nowrap; }
+body.training-schedule-iris .ts-table tbody tr:nth-child(even) td { background: #f8faf9; }
+body.training-schedule-iris .ts-table tbody tr:hover td { background: #eef7f1; }
+body.training-schedule-iris .ts-table td.ts-empty { color: var(--iris-muted); padding: 30px 18px; font-weight: 400; text-align: left; }
+body.training-schedule-iris .schedule-edit-link {
+    width: 36px; height: 36px; border: 1px solid #cce0d3; border-radius: 7px;
+    background: #f4faf6; color: var(--iris-green-dark);
+}
+body.training-schedule-iris .schedule-edit-link:hover { background: #dff0e5; }
+@media (max-width: 1280px) {
+    body.training-schedule-iris .top-header { flex-wrap: wrap; }
+    body.training-schedule-iris .header-right { margin-left: auto; }
+}
+@media (max-width: 768px) {
+    body.training-schedule-iris .content-area { padding: 12px !important; }
+    body.training-schedule-iris .top-header { padding: 12px !important; gap: 12px !important; }
+    body.training-schedule-iris .top-header h1 { font-size: 18px !important; }
+    body.training-schedule-iris .header-center { flex: 1 1 100% !important; }
+    body.training-schedule-iris .header-right { width: 100%; justify-content: flex-start; gap: 8px; }
+    body.training-schedule-iris .pdf-export-btn { padding: 8px 10px; font-size: 12px; }
+    body.training-schedule-iris .ts-table-wrap { max-height: 65vh; }
+    /* Preserve one complete scrollable table rather than mixing headers with mobile cards. */
+    body.training-schedule-iris .ts-table { display: table !important; }
+    body.training-schedule-iris .ts-table thead {
+        display: table-header-group !important; position: static !important;
+        width: auto !important; height: auto !important; margin: 0 !important;
+        overflow: visible !important; clip: auto !important;
+    }
+    body.training-schedule-iris .ts-table tbody { display: table-row-group !important; }
+    body.training-schedule-iris .ts-table tbody tr { display: table-row !important; margin: 0; box-shadow: none; }
+    body.training-schedule-iris .ts-table tbody td { display: table-cell !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+    body.training-schedule-iris .ts-table tbody td::before { content: none !important; display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.training-schedule-iris *, body.training-schedule-iris *::after { transition: none !important; }
+}

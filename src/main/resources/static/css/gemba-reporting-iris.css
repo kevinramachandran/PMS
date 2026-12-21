@@ -1,0 +1,214 @@
+/* Gemba Walk Report presentation only; data and actions retain their existing behavior. */
+body.gemba-reporting-iris {
+    --iris-green: #08783e;
+    --iris-green-dark: #07582f;
+    --iris-line: #dce6df;
+    --iris-ink: #263a32;
+    --iris-muted: #586d61;
+    --iris-workspace: #f5f7f9;
+    --sidebar-width: 260px;
+    /* Match KPI Dashboard's scale instead of the legacy 90% page zoom. */
+    zoom: 1;
+    background: var(--iris-workspace) !important;
+    color: var(--iris-ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+body.gemba-reporting-iris .sidebar {
+    background: linear-gradient(180deg, #0f2f1f, #0a1f15) !important;
+    border-right: 1px solid #234b35;
+    box-shadow: none !important;
+    scrollbar-color: #c5d3cb transparent;
+}
+body.gemba-reporting-iris .sidebar-header {
+    padding: 20px 18px !important;
+    border-bottom: 1px solid #345343 !important;
+}
+body.gemba-reporting-iris .sidebar-logo {
+    width: 100% !important;
+    height: 118px !important;
+    padding: 0 !important;
+}
+body.gemba-reporting-iris .sidebar.collapsed .sidebar-logo {
+    width: 54px !important;
+    height: 54px !important;
+    padding: 8px !important;
+}
+body.gemba-reporting-iris .sidebar .nav-item {
+    min-height: 46px !important;
+    color: #d7e3dc;
+    font-size: 14px;
+    font-weight: 600;
+}
+body.gemba-reporting-iris .sidebar .nav-item:hover {
+    background: #194c31;
+    color: #fff;
+    transform: none;
+}
+body.gemba-reporting-iris .sidebar .nav-item.active {
+    background: #16a34a;
+    color: #fff;
+    border-left-color: #4ade80;
+    box-shadow: none;
+}
+body.gemba-reporting-iris .sidebar .nav-item i { color: inherit; }
+body.gemba-reporting-iris .sidebar .nav-parent {
+    border-top: 1px solid #345343 !important;
+    margin-top: 12px !important;
+    padding-top: 12px !important;
+}
+body.gemba-reporting-iris .sidebar .nav-children,
+body.gemba-reporting-iris .sidebar-footer { background: transparent; }
+body.gemba-reporting-iris .sidebar-footer { border-top: 1px solid #345343; }
+body.gemba-reporting-iris .pms-mobile-nav-close { color: #fff; }
+body.gemba-reporting-iris .main-content { min-width: 0; background: var(--iris-workspace); }
+body.gemba-reporting-iris .top-header {
+    min-height: 76px !important;
+    height: auto !important;
+    padding: 14px 22px !important;
+    gap: 16px !important;
+    background: #fff !important;
+    border-bottom: 1px solid var(--iris-line) !important;
+    box-shadow: none !important;
+}
+body.gemba-reporting-iris .top-header h1 { font-size: 20px !important; font-weight: 650; }
+body.gemba-reporting-iris .header-left,
+body.gemba-reporting-iris .header-right { gap: 12px; }
+body.gemba-reporting-iris #hamburger {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    background: #fff;
+    border: 1px solid var(--iris-line);
+    border-radius: 9px;
+}
+body.gemba-reporting-iris .pms-profile-btn {
+    min-height: 42px;
+    border: 1px solid #d3ded7;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--iris-ink);
+    font-family: inherit;
+    font-size: 14px;
+}
+body.gemba-reporting-iris .pms-profile-menu {
+    border: 1px solid var(--iris-line);
+    border-radius: 10px;
+    box-shadow: 0 10px 32px #193c241a;
+}
+body.gemba-reporting-iris :is(a, button, input, select, [tabindex]):focus-visible {
+    outline: 3px solid #43a76c;
+    outline-offset: 3px;
+}
+body.gemba-reporting-iris .content-area { padding: 20px !important; min-width: 0; }
+body.gemba-reporting-iris .header-right { flex-wrap: wrap; justify-content: flex-end; }
+
+/* Report-specific surfaces share the approved green navigation and shell above. */
+body.gemba-reporting-iris .content-area { gap: 20px; }
+body.gemba-reporting-iris .issue-board-card {
+    margin: 0; padding: 0; min-width: 0; background: #fff;
+    border: 1px solid var(--iris-line); border-radius: 12px;
+    box-shadow: 0 2px 8px #173a240a; overflow: hidden;
+}
+body.gemba-reporting-iris .gw-report-counts { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+body.gemba-reporting-iris .gw-count-card {
+    min-height: 102px; padding: 18px; gap: 10px;
+    border: 1px solid var(--iris-line); border-left: 4px solid #bfd5c7;
+    border-radius: 10px; box-shadow: 0 2px 8px #173a240a;
+    font-family: inherit; transition: background-color .15s, border-color .15s;
+}
+body.gemba-reporting-iris .gw-count-card span { color: var(--iris-muted); font-size: 13px; }
+body.gemba-reporting-iris .gw-count-card strong { font-size: 30px; color: var(--iris-green-dark); }
+body.gemba-reporting-iris .gw-count-card.active { border-left-color: var(--iris-green); background: #edf8f1; }
+body.gemba-reporting-iris .gw-count-card:hover { background: #f1f8f4; border-color: #7fba94; }
+body.gemba-reporting-iris :is(.gw-section-title,.issue-board-title-row) {
+    margin: 0; padding: 16px 20px; gap: 16px; background: #0b6b2e; color: #fff;
+    display: flex; align-items: center; justify-content: space-between; border-bottom: 0;
+}
+body.gemba-reporting-iris :is(.gw-section-title,.issue-board-title-row) h2 {
+    margin: 0; color: #fff !important; font-size: 18px; font-weight: 650;
+}
+body.gemba-reporting-iris .gw-section-title p { color: #d8eee0; font-size: 12px; }
+body.gemba-reporting-iris .issue-add-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 38px; padding: 8px 13px; border: 1px solid #cce0d3;
+    border-radius: 8px; background: #f4faf6; color: #07582f;
+    text-decoration: none; font: 600 13px "Segoe UI", Arial, sans-serif; white-space: nowrap;
+}
+body.gemba-reporting-iris .issue-add-button:hover { background: #dff0e5; }
+body.gemba-reporting-iris .gw-filter-grid {
+    grid-template-columns: repeat(6,minmax(0,1fr)); padding: 20px; gap: 14px;
+    background: #f7faf8; border-bottom: 1px solid var(--iris-line);
+}
+body.gemba-reporting-iris .gw-filter-group label { font-size: 12px; color: var(--iris-muted); font-weight: 650; }
+body.gemba-reporting-iris .gw-filter-group :is(select,input) {
+    width: 100%; height: 42px; border: 1px solid #cddbd2; border-radius: 8px;
+    font: 400 13px "Segoe UI", Arial, sans-serif; color: var(--iris-ink); padding: 8px 10px;
+}
+body.gemba-reporting-iris .gw-chart-grid { padding: 20px; gap: 20px; }
+body.gemba-reporting-iris .gw-chart-wrap { min-width: 0; height: 290px; padding: 14px; border: 1px solid var(--iris-line); border-radius: 8px; }
+body.gemba-reporting-iris .gw-summary-grid { padding: 0 20px 20px; gap: 20px; }
+body.gemba-reporting-iris .gw-summary-table { min-width: 0; border: 1px solid var(--iris-line); border-radius: 8px; overflow: auto; }
+body.gemba-reporting-iris .gw-summary-table th { background: #0b6b2e; color: #fff; font-size: 11px; }
+body.gemba-reporting-iris .gw-summary-table :is(th,td) { border-color: var(--iris-line); }
+body.gemba-reporting-iris .gw-summary-table td:first-child { white-space: normal; overflow-wrap: anywhere; }
+body.gemba-reporting-iris .gw-summary-empty { padding: 18px; color: var(--iris-muted); font-size: 13px; font-weight: 400; }
+body.gemba-reporting-iris .issue-search { height: 42px; width: 340px; max-width: 100%; border: 1px solid #cddbd2; border-radius: 8px; background: #fff; color: var(--iris-muted); }
+body.gemba-reporting-iris .issue-search input { font: 400 13px "Segoe UI", Arial, sans-serif; color: var(--iris-ink); }
+body.gemba-reporting-iris .issue-search-clear { flex: 0 0 28px; width: 28px; height: 28px; }
+body.gemba-reporting-iris .issue-table-wrap { width: 100%; overflow: auto; max-height: 620px; scrollbar-color: #90ad9a #edf3ef; }
+body.gemba-reporting-iris .gw-record-table { min-width: 1860px !important; width: 100%; table-layout: fixed; }
+body.gemba-reporting-iris .gw-record-table thead th {
+    background: #0b6b2e !important; color: #fff !important; padding: 13px 12px;
+    font-size: 12px; line-height: 1.5; white-space: normal !important; word-break: normal;
+    border-color: #1b7c40; text-align: left;
+}
+body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) th:is(.sortable,.pms-global-sortable) { padding-right: 28px !important; }
+body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) th:is(.sortable,.pms-global-sortable)::after { right: 9px; width: 8px; font-size: 10px; color: #fff; }
+body.gemba-reporting-iris .gw-record-table :is(th,td):first-child { width: 50px; }
+body.gemba-reporting-iris .gw-record-table :is(th,td):last-child { width: 70px; }
+body.gemba-reporting-iris .gw-record-table :is(th,td):nth-child(5) { width: 200px; }
+body.gemba-reporting-iris .gw-record-table :is(th,td):nth-child(6) { width: 190px; }
+body.gemba-reporting-iris .gw-record-table :is(th,td):nth-child(9) { width: 150px; min-width: 0; }
+body.gemba-reporting-iris .gw-record-table :is(th,td):nth-child(10) { width: 150px; }
+body.gemba-reporting-iris .gw-record-table :is(th,td):nth-child(11) { width: 190px; }
+body.gemba-reporting-iris .gw-record-table td { padding: 12px; line-height: 1.5; color: var(--iris-ink); border-color: #e2e9e5; font-size: 13px; overflow-wrap: anywhere; text-align: left; }
+body.gemba-reporting-iris .gw-record-table tbody tr:nth-child(even) td { background: #f7faf8; }
+body.gemba-reporting-iris .gw-record-table tbody tr:hover td { background: #eef7f1; }
+body.gemba-reporting-iris .gw-record-table td.empty-row { padding: 30px 18px; color: var(--iris-muted); text-align: center; }
+body.gemba-reporting-iris .gw-open-btn { width: 36px; height: 36px; border: 1px solid #cce0d3; border-radius: 7px; background: #f4faf6; color: #07582f; }
+body.gemba-reporting-iris .gw-open-btn:hover { background: #dff0e5; }
+body.gemba-reporting-iris :is(button,input,select):disabled { opacity: .6; cursor: not-allowed; }
+body.gemba-reporting-iris :is(a,button,input,select,[tabindex]):focus-visible { outline: 3px solid #43a76c; outline-offset: 3px; }
+@media (max-width: 1280px) {
+    body.gemba-reporting-iris .gw-filter-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 1100px) {
+    body.gemba-reporting-iris .top-header { flex-wrap: wrap; }
+    body.gemba-reporting-iris .header-right { margin-left: auto; }
+}
+@media (max-width: 920px) {
+    body.gemba-reporting-iris .gw-report-counts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    body.gemba-reporting-iris :is(.gw-chart-grid,.gw-summary-grid) { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 768px) {
+    body.gemba-reporting-iris .gw-record-table td.empty-row { text-align: left !important; }
+    body.gemba-reporting-iris .content-area { padding: 12px !important; gap: 14px; }
+    body.gemba-reporting-iris .top-header { padding: 12px !important; gap: 12px !important; }
+    body.gemba-reporting-iris .top-header h1 { font-size: 18px !important; }
+    body.gemba-reporting-iris .header-right { width: 100%; justify-content: flex-start; gap: 8px; }
+    body.gemba-reporting-iris :is(.gw-section-title,.issue-board-title-row) { padding: 16px; flex-direction: column; align-items: stretch; }
+    body.gemba-reporting-iris .gw-filter-grid { grid-template-columns: minmax(0,1fr); padding: 16px; }
+    body.gemba-reporting-iris .gw-chart-grid { padding: 16px; }
+    body.gemba-reporting-iris .gw-summary-grid { padding: 0 16px 16px; }
+    body.gemba-reporting-iris .issue-search { width: 100%; }
+    body.gemba-reporting-iris .gw-count-card { padding: 14px; }
+    body.gemba-reporting-iris .issue-table-wrap { max-height: 65vh; }
+    /* Keep data tables scrollable rather than mixing mobile cards with column headers. */
+    body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) { display: table !important; }
+    body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) thead { display: table-header-group !important; position: static !important; width: auto !important; height: auto !important; margin: 0 !important; overflow: visible !important; clip: auto !important; }
+    body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) tbody { display: table-row-group !important; }
+    body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) tbody tr { display: table-row !important; margin: 0; box-shadow: none; }
+    body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) tbody td { display: table-cell !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+    body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) tbody td::before { content: none !important; display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { body.gemba-reporting-iris * { transition: none !important; } }

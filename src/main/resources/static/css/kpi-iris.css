@@ -1,0 +1,425 @@
+/* KPI Dashboard only. Keep shared pages and semantic chart/status colours intact.
+   Loaded last because the legacy TV and shell styles use !important extensively. */
+body.kpi-iris {
+    --iris-green: #08783e;
+    --iris-green-dark: #07582f;
+    --iris-green-soft: #edf8f1;
+    --iris-ink: #263a32;
+    --iris-muted: #6d7d75;
+    --iris-line: #dce6df;
+    --iris-workspace: #f5f7f9;
+    --sidebar-width: 260px;
+    zoom: 1;
+    background: var(--iris-workspace) !important;
+    color: var(--iris-ink) !important;
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-y: auto !important;
+}
+body.kpi-iris .sidebar {
+    background: linear-gradient(180deg, #0f2f1f 0%, #0a1f15 100%) !important;
+    color: #eef7f1;
+    border-right: 1px solid #234b35;
+    box-shadow: none !important;
+    scrollbar-color: #c5d3cb transparent;
+}
+body.kpi-iris .sidebar-header {
+    padding: 20px 18px !important;
+    border-bottom: 1px solid #345343 !important;
+}
+/* The existing white logo retains its dark green backing. */
+body.kpi-iris .sidebar-logo {
+    width: 100% !important;
+    height: 118px !important;
+    background: transparent;
+    border-radius: 12px;
+    padding: 0 !important;
+}
+body.kpi-iris .sidebar.collapsed .sidebar-logo {
+    width: 54px !important;
+    height: 54px !important;
+    padding: 8px !important;
+}
+body.kpi-iris .sidebar .nav-item {
+    color: #d7e3dc;
+    min-height: 46px !important;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color .16s ease, color .16s ease;
+}
+body.kpi-iris .sidebar .nav-item:hover {
+    background: #194c31;
+    color: #fff;
+    transform: none;
+}
+body.kpi-iris .sidebar .nav-item.active {
+    background: #16a34a;
+    color: #fff;
+    border-left-color: #4ade80;
+    box-shadow: none;
+}
+body.kpi-iris .sidebar .nav-item i { color: inherit; }
+body.kpi-iris .sidebar .nav-parent {
+    border-top: 1px solid #345343 !important;
+    margin-top: 12px !important;
+    padding-top: 12px !important;
+}
+body.kpi-iris .sidebar .nav-children { background: transparent; }
+body.kpi-iris .sidebar-footer { border-top: 1px solid #345343; background: transparent; }
+body.kpi-iris .pms-mobile-nav-close { color: #fff; }
+body.kpi-iris.pms-mobile-nav-open { overflow: hidden !important; }
+body.kpi-iris .main-content { min-width: 0; min-height: 100vh !important; background: var(--iris-workspace); }
+body.kpi-iris .top-header {
+    min-height: 76px !important;
+    height: auto !important;
+    gap: 16px !important;
+    padding: 14px 22px !important;
+    background: #fff !important;
+    border-bottom: 1px solid var(--iris-line) !important;
+    box-shadow: none !important;
+}
+body.kpi-iris .header-left,
+body.kpi-iris .header-center,
+body.kpi-iris .header-right { gap: 12px; }
+body.kpi-iris .top-header h1 { font-size: 20px !important; font-weight: 650; line-height: 1.3; }
+body.kpi-iris .header-plant-title {
+    padding: 6px 10px;
+    color: var(--iris-green-dark);
+    background: var(--iris-green-soft);
+    border: 1px solid #cde8d6;
+    border-radius: 7px;
+    font-size: 12px;
+}
+body.kpi-iris #hamburger {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 1px solid var(--iris-line);
+    border-radius: 9px;
+    background: #fff;
+}
+body.kpi-iris .header-center label { color: var(--iris-muted); font-size: 12px; font-weight: 700; }
+body.kpi-iris :is(input[type="date"], select, .pms-profile-btn) {
+    min-height: 42px;
+    border: 1px solid #d3ded7;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--iris-ink);
+    font-family: inherit;
+    font-size: 14px;
+}
+body.kpi-iris input[type="date"] { padding: 8px 12px; }
+body.kpi-iris .pms-profile-menu,
+body.kpi-iris .export-dropdown-menu {
+    border: 1px solid var(--iris-line);
+    border-radius: 10px;
+    box-shadow: 0 10px 32px #193c241a;
+}
+body.kpi-iris :is(a, button, input, select, [tabindex]):focus-visible {
+    outline: 3px solid #43a76c;
+    outline-offset: 3px;
+}
+body.kpi-iris :is(button, .pms-profile-menu a, .export-dropdown-menu li):hover { border-color: #84b396; }
+body.kpi-iris button:disabled { cursor: not-allowed; opacity: .55; }
+body.kpi-iris .content-area { padding: 20px !important; overflow: visible !important; }
+body.kpi-iris .dashboard-scroll {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    scrollbar-gutter: auto;
+}
+body.kpi-iris .dashboard-container,
+body.kpi-iris .dashboard-main-fit-shell,
+body.kpi-iris .dashboard-main-fit-stage {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    transform: none !important;
+    overflow: visible !important;
+}
+body.kpi-iris .dashboard-main {
+    display: grid !important;
+    grid-template-columns: minmax(300px, 32%) minmax(0, 1fr) !important;
+    gap: 12px !important;
+    align-items: start;
+}
+body.kpi-iris .dashboard-left,
+body.kpi-iris .dashboard-right,
+body.kpi-iris .dashboard-right .dashboard-column,
+body.kpi-iris .dashboard-column {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: initial !important;
+}
+body.kpi-iris .dashboard-right {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    align-items: start;
+}
+body.kpi-iris .dashboard-right::before { content: none; }
+body.kpi-iris .dashboard-column { gap: 16px; }
+body.kpi-iris .pms-deck-banner {
+    padding: 15px 16px;
+    background: var(--iris-green);
+    color: #fff;
+    border-radius: 11px;
+    box-shadow: none;
+}
+body.kpi-iris .pms-deck-title { font-size: 15px !important; font-weight: 650; white-space: normal; overflow: visible; }
+body.kpi-iris .pms-deck-date { font-size: 12px !important; }
+body.kpi-iris :is(.column-header, .daily-perf-header, .subsection-header) {
+    height: auto !important;
+    min-height: 38px;
+    padding: 11px 12px !important;
+    background: #16a34a !important;
+    color: #fff !important;
+    border-radius: 8px;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    font-weight: 700;
+    box-shadow: none !important;
+}
+body.kpi-iris :is(.full-kpi-section, .daily-top-box, .chart-box, .enterprise-overview-card) {
+    border: 1px solid var(--iris-line) !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+    box-shadow: 0 2px 5px #213c2c05 !important;
+}
+body.kpi-iris .full-kpi-section { padding: 14px; overflow: visible; }
+body.kpi-iris .dashboard-right .daily-top-box {
+    padding: 6px;
+    background: #fff !important;
+    border: 1px solid var(--iris-line) !important;
+    border-radius: 12px !important;
+}
+body.kpi-iris .dashboard-right .daily-top-box .daily-status-table :is(th, td) {
+    font-size: 11px !important;
+    padding: 8px 4px !important;
+    line-height: 1.45;
+}
+body.kpi-iris .dashboard-right .daily-top-box .daily-status-table th {
+    font-size: 10px !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    padding-right: 4px !important;
+}
+body.kpi-iris .dashboard-right .daily-top-box .daily-status-table {
+    table-layout: auto;
+}
+/* Reserve inline space for sorting instead of overlaying the header text. */
+body.kpi-iris .daily-status-table th:is(.sortable, .pms-global-sortable)::after {
+    position: static;
+    display: inline-block;
+    margin-left: 5px;
+    transform: none;
+    vertical-align: baseline;
+}
+body.kpi-iris .table-container { max-width: 100%; }
+body.kpi-iris .main-kpi-table-container { overflow-x: auto !important; }
+body.kpi-iris :is(.priorities-table, .daily-perf-table, .daily-status-table, .main-kpi-table) {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+body.kpi-iris .dashboard-container table :is(th, td) {
+    padding: 9px 8px !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    border-color: #e5ece7 !important;
+    vertical-align: middle;
+}
+body.kpi-iris :is(.daily-status-table, .main-kpi-table) th {
+    background: var(--iris-green-dark) !important;
+    color: #fff !important;
+    font-weight: 650;
+}
+body.kpi-iris .table-container .main-kpi-table { min-width: 760px !important; }
+body.kpi-iris .main-kpi-table .kpi-col-serial { width: 44px !important; }
+body.kpi-iris .main-kpi-table .kpi-col-name { width: 112px !important; }
+body.kpi-iris .main-kpi-table .kpi-col-unit { width: 52px !important; }
+body.kpi-iris .main-kpi-table .kpi-col-metric { width: 78px !important; }
+body.kpi-iris .main-kpi-table thead th {
+    padding: 8px 4px !important;
+    text-overflow: clip;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    white-space: normal;
+}
+body.kpi-iris .main-kpi-table thead th[role="button"] { padding-right: 16px !important; }
+body.kpi-iris .main-kpi-table-container { scrollbar-width: thin; scrollbar-color: #87a993 #eef4f0; }
+body.kpi-iris .daily-perf-table { width: 100%; margin: 0 0 12px; }
+body.kpi-iris .daily-perf-table th { background: #f5f8f6; color: #43564c; }
+body.kpi-iris .daily-perf-asof {
+    margin: 0;
+    padding: 8px 10px;
+    background: #f7f9f8;
+    color: var(--iris-muted);
+    font-size: 12px !important;
+}
+body.kpi-iris :is(.daily-perf-header, .subsection-header) { margin: 14px 0 8px; }
+body.kpi-iris .chart-box {
+    container-type: inline-size;
+    height: 254px !important;
+    min-height: 254px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
+body.kpi-iris :is(.chart-title, .overview-header) {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    height: auto !important;
+    margin: 0;
+    padding: 12px 14px !important;
+    background: #0b6b2e !important;
+    color: #fff !important;
+    border-bottom: 1px solid #07582f;
+    border-top: 3px solid #0b6b2e;
+}
+body.kpi-iris :is(.chart-title-text, .overview-title) {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    font-weight: 650;
+    white-space: nowrap;
+    color: #fff;
+}
+body.kpi-iris .chart-title {
+    gap: 6px;
+    padding: 10px 8px !important;
+}
+body.kpi-iris .chart-title-text {
+    font-size: min(13px, 5cqw) !important;
+    overflow: visible;
+    text-overflow: clip;
+}
+body.kpi-iris .chart-title .expand-icon { flex: 0 0 28px; }
+body.kpi-iris .chart-title :is(button, a, i) { color: var(--iris-green); }
+body.kpi-iris .dashboard-right .expand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--iris-line);
+    border-radius: 6px;
+    background: #f7faf8;
+    color: var(--iris-green);
+}
+body.kpi-iris .dashboard-right .expand-icon i { font-family: "Font Awesome 6 Free"; font-weight: 900; }
+body.kpi-iris .chart-container {
+    position: relative;
+    height: auto !important;
+    flex: 1 1 0;
+    min-height: 0 !important;
+    padding: 12px;
+    color: var(--iris-muted);
+    font-size: 13px !important;
+}
+body.kpi-iris .chart-title { flex: 0 0 auto; }
+body.kpi-iris .lsr-mini-board { grid-template-columns: repeat(5, minmax(48px, 1fr)); overflow-x: auto; }
+body.kpi-iris .hs-mini-board { grid-template-columns: repeat(3, minmax(62px, 1fr)); overflow-x: auto; }
+body.kpi-iris .overview-month { color: #e2f2e8; font-size: 11px !important; }
+body.kpi-iris .overview-content { padding: 12px !important; font-size: 12px !important; }
+body.kpi-iris .dashboard-right .enterprise-overview-card.kpi-card {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border-color: var(--iris-line) !important;
+    box-shadow: 0 2px 5px #213c2c05 !important;
+}
+body.kpi-iris .enterprise-overview-card .overview-header { margin: 0; }
+body.kpi-iris :is(.kpi-table-export-btn, .chart-modal-export) {
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--iris-green);
+    border-radius: 8px;
+    background: var(--iris-green);
+    color: white;
+    font-size: 12px;
+}
+body.kpi-iris :is(.kpi-table-export-btn, .chart-modal-export):hover { background: var(--iris-green-dark); }
+body.kpi-iris .chart-modal-content { border: 1px solid var(--iris-line); border-radius: 14px; }
+/* Compact desktop summary: retain the complete sentences and all ten columns. */
+@media (min-width: 1101px) {
+    body.kpi-iris .dashboard-left { container-type: inline-size; }
+    body.kpi-iris .dashboard-left .dashboard-column { gap: 7px; }
+    body.kpi-iris .dashboard-left .full-kpi-section { padding: 6px; }
+    body.kpi-iris .dashboard-left .pms-deck-banner { padding: 8px; }
+    body.kpi-iris .dashboard-left .pms-deck-title { font-size: 2.5cqw !important; white-space: nowrap; }
+    body.kpi-iris .dashboard-left .pms-deck-date { font-size: 2cqw !important; }
+    body.kpi-iris .dashboard-left :is(.column-header, .daily-perf-header, .subsection-header) {
+        min-height: 0;
+        padding: 6px !important;
+        font-size: 2.15cqw !important;
+        white-space: nowrap;
+    }
+    body.kpi-iris .dashboard-left :is(.daily-perf-header, .subsection-header) { margin: 7px 0 5px; }
+    body.kpi-iris .dashboard-left .priorities-table { table-layout: auto; }
+    body.kpi-iris .dashboard-left .priorities-table td {
+        font-size: 1.6cqw !important;
+        padding: 5px 3px !important;
+        white-space: nowrap !important;
+        word-break: normal !important;
+    }
+    body.kpi-iris .dashboard-left .priorities-table .priority-num { width: 8%; }
+    body.kpi-iris .dashboard-left .daily-perf-table :is(th, td) {
+        font-size: 1.9cqw !important;
+        padding: 4px !important;
+        white-space: nowrap !important;
+    }
+    body.kpi-iris .dashboard-left .daily-perf-asof { font-size: 1.9cqw !important; padding: 4px; }
+    body.kpi-iris .dashboard-left .main-kpi-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed !important;
+    }
+    body.kpi-iris .dashboard-left .main-kpi-table .kpi-col-serial { width: 6% !important; }
+    body.kpi-iris .dashboard-left .main-kpi-table .kpi-col-name { width: 17% !important; }
+    body.kpi-iris .dashboard-left .main-kpi-table .kpi-col-unit { width: 9% !important; }
+    body.kpi-iris .dashboard-left .main-kpi-table .kpi-col-metric { width: auto !important; }
+    body.kpi-iris .dashboard-left .main-kpi-table col:nth-child(4) { width: 14% !important; }
+    body.kpi-iris .dashboard-left .main-kpi-table col:nth-child(5) { width: 11% !important; }
+    body.kpi-iris .dashboard-left .main-kpi-table :is(th, td) {
+        font-size: 1.65cqw !important;
+        padding: 4px 2px !important;
+        line-height: 1.25 !important;
+    }
+    body.kpi-iris .dashboard-left .main-kpi-table th[role="button"] {
+        padding-right: 2px !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+    }
+    body.kpi-iris .dashboard-left .main-kpi-table th[role="button"]::after {
+        position: static;
+        display: block;
+        transform: none;
+        margin: 3px auto 0;
+        font-size: 1.4cqw;
+    }
+    body.kpi-iris .dashboard-left .kpi-table-export-btn { min-height: 28px; padding: 5px 8px; font-size: 2.1cqw; }
+}
+@media (max-width: 1100px) {
+    body.kpi-iris .dashboard-main { grid-template-columns: minmax(0, 1fr) !important; }
+    /* Keep the four daily categories together; narrow screens scroll this board. */
+    body.kpi-iris .dashboard-right {
+        grid-template-columns: repeat(4, minmax(210px, 1fr)) !important;
+        overflow-x: auto !important;
+        padding-bottom: 10px !important;
+    }
+    body.kpi-iris .top-header { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+    body.kpi-iris .content-area { padding: 12px !important; }
+    body.kpi-iris .top-header { padding: 12px !important; gap: 10px !important; }
+    body.kpi-iris .top-header h1 { font-size: 18px !important; }
+    body.kpi-iris .header-left { flex-wrap: wrap; }
+    body.kpi-iris .header-center { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.kpi-iris * { transition: none !important; }
+}

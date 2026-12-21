@@ -12,9 +12,10 @@
     <link rel="stylesheet" href="/css/mobile-responsive.css?v=20261012-api-sync">
     <script src="/js/mobile-responsive.js?v=20261012-api-sync" defer></script>
     <link rel="stylesheet" href="/css/delete-access.css?v=20261012-api-sync">
+    <link rel="stylesheet" href="/css/client-selection-iris.css?v=20261221-2">
     <script src="/js/delete-access.js?v=20261012-api-sync" defer></script>
 </head>
-<body class="modern-shell" th:attr="data-can-delete-records=${canDeleteRecords},data-can-edit-current-page=${canEditCurrentPage}">
+<body class="modern-shell client-selection-iris" th:attr="data-can-delete-records=${canDeleteRecords},data-can-edit-current-page=${canEditCurrentPage}">
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <div class="app-container">
@@ -33,7 +34,7 @@
     <main class="main-content">
         <header class="top-header">
             <div class="header-left">
-                <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
                 <h1>Info Portal</h1>
             </div>
             <div class="header-right">
@@ -55,8 +56,8 @@
         </header>
 
         <div class="content-area">
-            <div style="display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:60vh;gap:32px;text-align:left;padding:24px 0 0 24px;">
-                <div class="info-portal-buttons" id="clientButtonsContainer" style="gap:20px;"></div>
+            <div class="client-selection-panel">
+                <div class="info-portal-buttons" id="clientButtonsContainer"></div>
             </div>
         </div>
 

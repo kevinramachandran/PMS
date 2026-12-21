@@ -14,8 +14,10 @@
     <script src="/js/mobile-responsive.js?v=20261012-api-sync" defer></script>
     <link rel="stylesheet" href="/css/delete-access.css?v=20261012-api-sync">
     <script src="/js/delete-access.js?v=20261012-api-sync" defer></script>
+    <link rel="stylesheet" href="/css/user-dashboard-iris.css?v=20261217-2" th:if="${isUserDashboard == true}">
 </head>
 <body class="modern-shell dashboard-bg"
+      th:classappend="${isUserDashboard == true} ? 'user-dashboard-iris' : ''"
       th:attr="data-can-delete-records=${canDeleteRecords},data-can-edit-current-page=${canEditCurrentPage},data-current-username=${session.username},data-current-email=${session.email},data-current-role=${session.role}">
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
@@ -35,7 +37,8 @@
         <main class="main-content">
             <header class="top-header">
                 <div class="header-left">
-                    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+                    <button th:if="${isUserDashboard == true}" type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="sidebar"><span></span><span></span><span></span></button>
+                    <div th:if="${isUserDashboard != true}" class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
                     <h1 th:text="${placeholderTitle}">Placeholder</h1>
                 </div>
                 <div class="header-right">

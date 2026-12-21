@@ -18,8 +18,9 @@
     <script src="/js/mobile-responsive.js?v=20261012-api-sync" defer></script>
     <link rel="stylesheet" href="/css/delete-access.css?v=20261012-api-sync">
     <script src="/js/delete-access.js?v=20261012-api-sync" defer></script>
+    <link rel="stylesheet" href="/css/process-confirmation-iris.css?v=20261221-1">
 </head>
-<body class="modern-shell dashboard-bg process-confirmation-page" th:attr="data-can-delete-records=${canDeleteRecords},data-can-edit-current-page=${canEditCurrentPage}">
+<body class="modern-shell dashboard-bg process-confirmation-page process-confirmation-iris" th:attr="data-can-delete-records=${canDeleteRecords},data-can-edit-current-page=${canEditCurrentPage}">
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <div class="app-container">
@@ -38,7 +39,7 @@
     <main class="main-content">
         <header class="top-header">
             <div class="header-left">
-                <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+                <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="sidebar"><span></span><span></span><span></span></button>
                 <h1>CarlEX pC</h1>
             </div>
             <div class="header-center"></div>
@@ -74,7 +75,7 @@
                         <h2>CarlEX Process Confirmation</h2>
                         <p id="pcFilterSummary">All periods | 0 records</p>
                     </div>
-                    <a data-requires-edit="true" class="issue-add-button" href="/process-confirmation-config"><i class="fas fa-plus"></i><span>New Record</span></a>
+                    <a data-requires-edit="true" class="issue-add-button" href="/process-confirmation-config"><span class="pc-add-icon" aria-hidden="true">+</span><span>Add New</span></a>
                 </div>
                 <div class="pc-filter-grid">
                     <div class="pc-filter-group">

@@ -135,7 +135,7 @@ function applyKpiTvFit() {
     }
 
     // Keep natural mobile/tablet scrolling, but fit the full dashboard on normal desktop screens.
-    if (!isKpiTvLayout() || window.innerWidth <= 1024 || window.innerHeight <= 560) {
+    if (document.body.classList.contains('kpi-iris') || !isKpiTvLayout() || window.innerWidth <= 1024 || window.innerHeight <= 560) {
         resetKpiTvFit(shell, stage);
         return;
     }
@@ -1641,11 +1641,13 @@ function getCustomChartPalette(section) {
 }
 
 function buildKpiChartBoxHtml(canvasId, title, cssClass, dataAttribute) {
+    const expandTag = document.body.classList.contains('kpi-iris') ? 'button' : 'span';
+    const expandAttributes = expandTag === 'button' ? ' type="button" aria-label="Expand ' + escapeHtmlText(title || 'KPI Metric') + '"' : '';
     return '' +
         '<div class="chart-box ' + (cssClass || '') + '"' + (dataAttribute || '') + '>' +
             '<div class="chart-title">' +
                 '<span class="chart-title-text">' + escapeHtmlText(title || 'KPI Metric') + '</span>' +
-                '<span class="expand-icon" title="Expand" onclick="openChart(\'' + canvasId + '\')"><i class="fas fa-expand-alt"></i></span>' +
+                '<' + expandTag + expandAttributes + ' class="expand-icon" title="Expand" onclick="openChart(\'' + canvasId + '\')"><i class="fas fa-expand-alt"></i></' + expandTag + '>' +
             '</div>' +
             '<div class="chart-container"><canvas id="' + canvasId + '"></canvas></div>' +
         '</div>';

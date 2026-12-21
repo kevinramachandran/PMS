@@ -18,8 +18,9 @@
     <script src="/js/mobile-responsive.js?v=20261012-api-sync" defer></script>
     <link rel="stylesheet" href="/css/delete-access.css?v=20261012-api-sync">
     <script src="/js/delete-access.js?v=20261012-api-sync" defer></script>
+    <link rel="stylesheet" href="/css/gemba-schedule-iris.css?v=20261217-2">
 </head>
-<body class="modern-shell dashboard-bg" th:attr="data-can-delete-records=${canDeleteRecords},data-can-edit-current-page=${canEditCurrentPage}">
+<body class="modern-shell dashboard-bg gemba-schedule-iris" th:attr="data-can-delete-records=${canDeleteRecords},data-can-edit-current-page=${canEditCurrentPage}">
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <div class="app-container">
@@ -38,7 +39,7 @@
     <main class="main-content">
         <header class="top-header">
             <div class="header-left">
-                <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+                <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="sidebar"><span></span><span></span><span></span></button>
                 <h1>Gemba Walk Schedule</h1>
             </div>
             <div class="header-right">
