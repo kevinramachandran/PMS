@@ -136,8 +136,8 @@ $(document).ready(function() {
         }
         return '' +
             '<div class="issue-action-stack">' +
-            '<button type="button" class="issue-edit-link" data-index="' + sourceIndex + '" title="Update issue progress">' +
-            '<i class="fas fa-pen-to-square"></i><span>Edit</span>' +
+            '<button type="button" class="issue-edit-link" data-index="' + sourceIndex + '" aria-label="Update issue progress" title="Update issue progress">' +
+            '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>' +
             '</button>' +
             '</div>';
     }
@@ -148,7 +148,7 @@ $(document).ready(function() {
         }
         return '' +
             '<button type="button" class="issue-history-link" data-id="' + safeText(row.id) + '" title="View history" aria-label="View issue history">' +
-            '<i class="fas fa-clock-rotate-left"></i>' +
+            '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>' +
             '</button>';
     }
 
@@ -245,12 +245,16 @@ $(document).ready(function() {
         }).join('') + '</div>';
     }
 
-    function renderRows(rows, emptyMessage) {
+    function renderRows(rows) {
         const tbody = $('#issueBoardBody');
         tbody.empty();
 
-        if (!rows || rows.length === 0) {
-            tbody.append('<tr><td colspan="' + (canEditIssueBoard ? '13' : '12') + '" class="empty-row">' + safeText(emptyMessage || 'No issue board data configured. Open Issue Board Configuration.') + '</td></tr>');
+        const empty = !rows || !rows.length;
+        tbody.closest('.issue-table-wrap').removeAttr('hidden').toggleClass('is-empty', empty);
+        const state = $('.issue-empty-state').prop('hidden', !empty);
+        if (empty) {
+            state.find('strong').text(issueBoardSearchTerm.trim() ? 'No matching issues' : 'No issues configured');
+            state.find('p').text(issueBoardSearchTerm.trim() ? 'Try a different search term.' : 'Open Issue Board Configuration to add issues.');
             return;
         }
 
@@ -260,7 +264,7 @@ $(document).ready(function() {
                 '<tr>' +
                 '<td>' + (index + 1) + '</td>' +
                 '<td>' + safeText(row.problem) + '</td>' +
-                '<td>' + safeText(row.priority) + '</td>' +
+                '<td><span class="issue-priority" data-priority="' + String(row.priority || '').replace(/[^a-z]/gi, '') + '">' + safeText(row.priority) + '</span></td>' +
                 '<td>' + safeText(row.ownerName) + '</td>' +
                 '<td>' + safeText(formatDisplayDate(row.issueDate)) + '</td>' +
                 '<td>' + safeText(row.rootCause) + '</td>' +
@@ -299,10 +303,10 @@ $(document).ready(function() {
 
     function updateIssueBoardSortIndicators() {
         $('#issueBoardTable thead th').each(function() {
-            $(this).removeClass('sort-asc sort-desc');
+            $(this).attr('aria-sort', 'none').removeClass('sort-asc sort-desc');
             const key = $(this).data('sort-key');
             if (key === issueBoardSortKey) {
-                $(this).addClass(issueBoardSortAsc ? 'sort-asc' : 'sort-desc');
+                $(this).attr('aria-sort', issueBoardSortAsc ? 'ascending' : 'descending').addClass(issueBoardSortAsc ? 'sort-asc' : 'sort-desc');
             }
         });
     }
@@ -393,11 +397,7 @@ $(document).ready(function() {
         renderReviewDates(currentIssueBoardData);
         const filtered = filterIssueRows(currentIssueBoardData);
         const sorted = sortIssueRows(filtered);
-        const emptyMessage = issueBoardSearchTerm.trim()
-            ? 'No matching issues found.'
-            : 'No issue board data configured. Open Issue Board Configuration.';
-
-        renderRows(sorted, emptyMessage);
+        renderRows(sorted);
     }
 
     function initializeIssueSearch() {
@@ -803,6 +803,10 @@ $(document).ready(function() {
                 updateSyncStatus('Last synced: ' + new Date().toLocaleTimeString('en-GB'));
             },
             error: function() {
+                if (!currentIssueBoardData.length) {
+                    $('.issue-empty-state strong').text('Unable to load issues');
+                    $('.issue-empty-state p').text('Retrying automatically in 30 seconds.');
+                }
                 updateSyncStatus('Sync failed');
             }
         });
@@ -824,6 +828,7 @@ $(document).ready(function() {
 // ── PDF Export ──────────────────────────────────────────────────────────────
 function exportIssueBoardPdf() {
     var btn = document.getElementById('issueBoardPdfBtn');
+    var originalButton = btn && btn.innerHTML;
     if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...'; }
 
     var updatedDate = document.getElementById('issueLastUpdatedDate') ? document.getElementById('issueLastUpdatedDate').textContent.trim() : '-';
@@ -890,7 +895,7 @@ function exportIssueBoardPdf() {
         });
 
         setTimeout(function() {
-            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-file-pdf"></i> Export PDF'; }
+            if (btn) { btn.disabled = false; btn.innerHTML = originalButton; }
         }, 1200);
     });
 }

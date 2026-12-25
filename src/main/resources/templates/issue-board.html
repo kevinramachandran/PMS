@@ -17,7 +17,7 @@
     <script src="/js/mobile-responsive.js?v=20261012-api-sync" defer></script>
     <link rel="stylesheet" href="/css/delete-access.css?v=20261012-api-sync">
     <script src="/js/delete-access.js?v=20261012-api-sync" defer></script>
-    <link rel="stylesheet" href="/css/issue-board-iris.css?v=20261217-2">
+    <link rel="stylesheet" href="/css/issue-board-iris.css?v=20261225-iris3">
 </head>
 <body class="modern-shell dashboard-bg issue-board-page issue-board-iris" th:attr="data-can-delete-records=${canDeleteRecords},data-can-edit-current-page=${canEditCurrentPage},data-can-edit-issue-board=${session.canEditIssueBoardConfiguration}">
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -44,12 +44,6 @@
             <div class="header-right">
                 <div class="sync-status" id="issueBoardSyncStatus">Last synced: --:--:--</div>
                 <div class="header-icon"><i class="fas fa-sync-alt"></i></div>
-                <button class="pdf-export-btn" id="issueBoardCsvBtn" title="Export CSV" onclick="exportIssueBoardCsv()">
-                    <i class="fas fa-file-csv"></i> Export CSV
-                </button>
-                <button class="pdf-export-btn" id="issueBoardPdfBtn" title="Export PDF" onclick="exportIssueBoardPdf()">
-                    <i class="fas fa-file-pdf"></i> Export PDF
-                </button>
                 <div class="header-icon"><i class="fas fa-bell"></i><span class="notification-badge"></span></div>
                 <div class="user-avatar" th:attr="data-username=${session.username != null ? session.username : 'User'}"><i class="fas fa-user"></i></div>
             </div>
@@ -63,11 +57,19 @@
                         <span>Last Reviewed: <strong id="lastReviewDate">-</strong></span>
                         <span>Next Review: <strong id="nextReviewDate">-</strong></span>
                     </div>
-                    <div class="issue-search" role="search">
-                        <i class="fas fa-search" aria-hidden="true"></i>
-                        <input type="search" id="issueBoardSearch" placeholder="Search" aria-label="Search issue board">
-                        <button type="button" id="issueBoardSearchClear" class="issue-search-clear" aria-label="Clear issue search">
-                            <i class="fas fa-times"></i>
+                    <div class="issue-toolbar-actions">
+                        <div class="issue-search" role="search">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+                            <input type="search" id="issueBoardSearch" placeholder="Search" aria-label="Search issue board">
+                            <button type="button" id="issueBoardSearchClear" class="issue-search-clear" aria-label="Clear issue search">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                            </button>
+                        </div>
+                        <button class="pdf-export-btn" id="issueBoardCsvBtn" title="Export CSV" onclick="exportIssueBoardCsv()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg> CSV
+                        </button>
+                        <button class="pdf-export-btn" id="issueBoardPdfBtn" title="Export PDF" onclick="exportIssueBoardPdf()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M12 18v-6"></path><path d="m9 15 3 3 3-3"></path></svg> PDF
                         </button>
                     </div>
                 </div>
@@ -76,27 +78,28 @@
                     <table class="issue-table" id="issueBoardTable">
                         <thead>
                         <tr>
-                            <th class="sortable" data-sort-key="index">#</th>
-                            <th class="sortable" data-sort-key="problem">Problem</th>
-                            <th class="sortable" data-sort-key="priority">Priority</th>
-                            <th class="sortable" data-sort-key="ownerName">Name</th>
-                            <th class="sortable" data-sort-key="issueDate">Date</th>
-                            <th class="sortable" data-sort-key="rootCause">Root Cause</th>
-                            <th class="sortable" data-sort-key="actions">Actions</th>
-                            <th class="sortable" data-sort-key="responsible">Resp.</th>
-                            <th class="sortable" data-sort-key="targetDate">Target date</th>
-                            <th class="sortable" data-sort-key="dueDays">Due days</th>
-                            <th class="sortable" data-sort-key="status">Status</th>
+                            <th class="sortable" data-sort-key="index" aria-sort="none"><button type="button">#</button></th>
+                            <th class="sortable" data-sort-key="problem" aria-sort="none"><button type="button">Problem</button></th>
+                            <th class="sortable" data-sort-key="priority" aria-sort="none"><button type="button">Priority</button></th>
+                            <th class="sortable" data-sort-key="ownerName" aria-sort="none"><button type="button">Name</button></th>
+                            <th class="sortable" data-sort-key="issueDate" aria-sort="none"><button type="button">Date</button></th>
+                            <th class="sortable" data-sort-key="rootCause" aria-sort="none"><button type="button">Root Cause</button></th>
+                            <th class="sortable" data-sort-key="actions" aria-sort="none"><button type="button">Actions</button></th>
+                            <th class="sortable" data-sort-key="responsible" aria-sort="none"><button type="button">Resp.</button></th>
+                            <th class="sortable" data-sort-key="targetDate" aria-sort="none"><button type="button">Target date</button></th>
+                            <th class="sortable" data-sort-key="dueDays" aria-sort="none"><button type="button">Due days</button></th>
+                            <th class="sortable" data-sort-key="status" aria-sort="none"><button type="button">Status</button></th>
                             <th>History</th>
                             <th th:if="${session.canEditIssueBoardConfiguration}">Action</th>
                         </tr>
                         </thead>
-                        <tbody id="issueBoardBody">
-                        <tr>
-                            <td th:attr="colspan=${session.canEditIssueBoardConfiguration} ? 13 : 12" class="empty-row">No issue board data configured. Open Issue Board.</td>
-                        </tr>
-                        </tbody>
+                        <tbody id="issueBoardBody"></tbody>
                     </table>
+                </div>
+                <div class="issue-empty-state" role="status">
+                    <span><svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></span>
+                    <strong>Loading issues?</strong>
+                    <p></p>
                 </div>
             </section>
         </div>
@@ -224,7 +227,7 @@
 </aside>
 
 <script src="/js/pdf-report.js?v=20261012-api-sync"></script>
-<script src="/js/issue-board.js?v=20261012-api-sync"></script>
+<script src="/js/issue-board.js?v=20261225-iris2"></script>
     <img src="/images/solvex-logo.png" class="solvex-watermark" alt="SolveX Watermark">
 <script src="/js/ui-shell.js?v=20261012-api-sync"></script>
 </body>
