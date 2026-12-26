@@ -386,7 +386,7 @@ $(function() {
         openDrawer(null);
     });
 
-    $('#gembaKaizenExportBtn').on('click', function() {
+    $('#gembaKaizenExportBtn, #gembaKaizenExportPdfBtn').on('click', function() {
         window.ReportExport.open({
             title: 'Gemba Kaizen', filename: 'gemba-kaizen', records: function() { return records; },
             dateValue: function(record) { return record.gembaKaizenGenerationDate; },
@@ -398,7 +398,7 @@ $(function() {
                 { label: 'Kaizen Idea', value: function(r) { return r.kaizenIdea; } }, { label: 'Benefits of Kaizen', value: function(r) { return r.benefitsOfKaizen; } },
                 { label: 'Implemented', value: function(r) { return r.isKaizenImplemented; } }, { label: 'Assigned To', value: function(r) { return r.assignedTo; } }
             ]
-        });
+        }, $(this).data('exportFormat') || 'csv');
     });
 
     $('#gembaKaizenConfigRecordsBody').on('click', '.gk-edit-record', function() {

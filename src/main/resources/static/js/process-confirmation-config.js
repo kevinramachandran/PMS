@@ -660,7 +660,7 @@ $(function() {
         }
     });
 
-    $('#carlexExportBtn').on('click', function() {
+    $('#carlexExportBtn, #carlexExportPdfBtn').on('click', function() {
         window.ReportExport.open({
             title: 'Process Confirmation', filename: 'process-confirmation', records: function() { return records; },
             dateValue: function(record) { return record.dateOfGwProcessConfirmationConducted; },
@@ -674,7 +674,7 @@ $(function() {
                 { label: 'QM Observations', value: function(r) { return observationDescriptions(r, 'qm').join('; '); } },
                 { label: 'Status', value: function(r) { return r.zm1Status || r.pm1Status || r.qm1Status; } }
             ]
-        });
+        }, $(this).data('exportFormat') || 'csv');
     });
 
     buildForm();

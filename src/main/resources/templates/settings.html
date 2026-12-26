@@ -8,13 +8,14 @@
     <link rel="stylesheet" href="/css/dashboard.css?v=20261012-api-sync">
     <link rel="stylesheet" href="/css/settings.css?v=20261012-api-sync">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <link rel="stylesheet" href="/css/ui-shell.css?v=20261012-api-sync">
+    <link rel="stylesheet" href="/css/ui-shell.css?v=20261226-nav-consistent">
     <link rel="stylesheet" href="/css/data-sync.css?v=20261012-api-sync">
     <link rel="stylesheet" href="/css/permission-ui.css?v=20261012-api-sync">
     <script src="/js/permission-ui.js?v=20261012-api-sync" defer></script>
     <link rel="stylesheet" href="/css/mobile-responsive.css?v=20261012-api-sync">
     <script src="/js/mobile-responsive.js?v=20261012-api-sync" defer></script>
     <link rel="stylesheet" href="/css/delete-access.css?v=20261012-api-sync">
+    <link rel="stylesheet" href="/css/configuration-table-reference.css?v=20261226-button-colors">
     <script src="/js/delete-access.js?v=20261012-api-sync" defer></script>
 </head>
 <body class="modern-shell dashboard-bg" th:attr="data-can-delete-records=${canDeleteRecords},data-cloud-managed-edits=${cloudManagedEdits},data-can-manage-metrics=${session.canManageMetricDefinitions},data-active-page=${activePage},data-active-type=${activeType},data-active-title=${activeTitle},data-can-edit-current-page=${canEditCurrentPage}">
@@ -571,6 +572,10 @@
                                             <i class="fas fa-table-list"></i>
                                             <span>Issue Board Reporting</span>
                                         </div>
+                                        <div class="config-record-actions">
+                                            <button type="button" id="issueBoardConfigCsvBtn" class="config-export-csv"><i class="fas fa-download" aria-hidden="true"></i><span>CSV</span></button>
+                                            <button type="button" id="issueBoardConfigPdfBtn" class="config-export-pdf"><i class="far fa-file-pdf" aria-hidden="true"></i><span>PDF</span></button>
+                                        </div>
                                     </div>
                                     <div class="daily-data-table issue-config-table-wrap">
                                         <table id="issueBoardConfigTable">
@@ -735,9 +740,6 @@
                             <div id="form-gemba-schedule" class="form-section issue-board-enterprise">
 
                                 <div class="config-form-section issue-board-form-card">
-                                    <div class="kpi-rename-page-header">
-                                        <h2>Gemba Walk Scheduler</h2>
-                                    </div>
                                     <div class="issue-board-meta-grid form-grid">
                                         <div class="form-group gemba-last-updated-field">
                                             <label for="gembaScheduleDate">Last Updated</label>
@@ -752,6 +754,13 @@
                                 </div>
 
                                 <div class="config-table-section issue-board-table-card">
+                                    <div class="config-record-toolbar settings-config-record-toolbar">
+                                        <label class="config-record-search"><i class="fas fa-search" aria-hidden="true"></i><input id="gembaScheduleConfigSearch" type="search" placeholder="Search Gemba Walk schedule" aria-label="Search Gemba Walk schedule rows"></label>
+                                        <div class="config-record-actions">
+                                            <button type="button" id="gembaScheduleConfigCsvBtn" class="config-export-csv"><i class="fas fa-download" aria-hidden="true"></i><span>CSV</span></button>
+                                            <button type="button" id="gembaScheduleConfigPdfBtn" class="config-export-pdf"><i class="far fa-file-pdf" aria-hidden="true"></i><span>PDF</span></button>
+                                        </div>
+                                    </div>
                                     <div class="daily-data-table issue-config-table-wrap">
                                         <table id="gembaConfigTable">
                                             <thead>
@@ -949,6 +958,13 @@
                                 </div>
 
                                 <div class="config-table-section issue-board-table-card">
+                                    <div class="config-record-toolbar settings-config-record-toolbar">
+                                        <label class="config-record-search"><i class="fas fa-search" aria-hidden="true"></i><input id="trainingScheduleConfigSearch" type="search" placeholder="Search training records" aria-label="Search training schedule records"></label>
+                                        <div class="config-record-actions">
+                                            <button type="button" id="trainingScheduleConfigCsvBtn" class="config-export-csv"><i class="fas fa-download" aria-hidden="true"></i><span>CSV</span></button>
+                                            <button type="button" id="trainingScheduleConfigPdfBtn" class="config-export-pdf"><i class="far fa-file-pdf" aria-hidden="true"></i><span>PDF</span></button>
+                                        </div>
+                                    </div>
                                     <div class="daily-data-table issue-config-table-wrap">
                                         <table id="trainingScheduleConfigTable">
                                             <thead>
@@ -2000,13 +2016,16 @@
         })();
     </script>
     <script src="/js/dashboard.js?v=20261012-api-sync"></script>
-    <script src="/js/settings.js?v=20261012-api-sync"></script>
+    <script src="/js/settings.js?v=20261226-reference-2"></script>
+    <script src="/js/configuration-table-reference.js?v=20261226-3"></script>
     <script src="/js/hs-cross-config.js?v=20261012-api-sync"></script>
     <script src="/js/lsr-tracking-config.js?v=20261012-api-sync"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="/js/pdf-report.js?v=20261012-api-sync"></script>
     <img src="/images/solvex-logo.png" class="solvex-watermark" alt="SolveX Watermark">
 <script src="/js/ui-shell.js?v=20261012-api-sync"></script>
     <script th:if="${canRunSync}" src="/js/data-sync.js?v=20261014-page-access"></script>
 <script src="/js/master-cloud-routing.js?v=20261012-api-sync"></script>
 </body>
 </html>
-

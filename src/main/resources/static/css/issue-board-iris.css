@@ -218,8 +218,8 @@ body.issue-board-iris .issue-table tbody td {
 }
 body.issue-board-iris .issue-table tbody tr:nth-child(even) td { background: #f9fafb; }
 body.issue-board-iris .issue-table tbody tr:hover td { background: #f8faff; }
-.issue-priority { display: inline-block; border-radius: 6px; padding: 4px 8px; font-size: 12px; font-weight: 700; }
-.issue-priority[data-priority="critical" i] { color: white; background: #0f172a; }
+.issue-priority { display: inline-flex; min-width: 64px; justify-content: center; border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 800; }
+.issue-priority[data-priority="critical" i] { color: #fff; background: #0f172a; }
 .issue-priority[data-priority="high" i] { color: #042f2e; background: #99f6e4; }
 .issue-priority[data-priority="medium" i] { color: #075985; background: #e0f2fe; }
 .issue-priority[data-priority="low" i] { color: #334155; background: #e2e8f0; }

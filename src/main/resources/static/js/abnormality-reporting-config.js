@@ -456,7 +456,7 @@ $(function () {
         markField('#' + this.id, false);
     });
 
-    $('#abnormalityExportBtn').on('click', function() {
+    $('#abnormalityExportBtn, #abnormalityExportPdfBtn').on('click', function() {
         window.ReportExport.open({
             title: 'Abnormality Reporting', filename: 'abnormality-reporting', records: function() { return records; },
             dateValue: function(record) { return record.dateRaised; },
@@ -470,7 +470,7 @@ $(function () {
                 { label: 'Assigned To', value: function(r) { return r.assignTo; } }, { label: 'Date Closed', value: function(r) { return r.dateClosed; } },
                 { label: 'Status', value: function(r) { return r.tagStatus; } }
             ]
-        });
+        }, $(this).data('exportFormat') || 'csv');
     });
 
     $('#tagStatus').on('change input', function() {

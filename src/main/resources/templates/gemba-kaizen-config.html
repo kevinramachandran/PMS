@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="/css/dashboard.css?v=20261012-api-sync">
     <link rel="stylesheet" href="/css/issue-board.css?v=20261012-api-sync">
     <link rel="stylesheet" href="/css/gemba-kaizen-config.css?v=20261012-api-sync">
-    <link rel="stylesheet" href="/css/ui-shell.css?v=20261012-api-sync">
+    <link rel="stylesheet" href="/css/ui-shell.css?v=20261226-nav-consistent">
     <link rel="stylesheet" href="/css/attachment-preview.css?v=20261012-api-sync">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <link rel="stylesheet" href="/css/assignment-workflow.css?v=20261012-api-sync">
@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="/css/mobile-responsive.css?v=20261012-api-sync">
     <script src="/js/mobile-responsive.js?v=20261012-api-sync" defer></script>
     <link rel="stylesheet" href="/css/delete-access.css?v=20261012-api-sync">
+    <link rel="stylesheet" href="/css/configuration-table-reference.css?v=20261226-button-colors">
     <script src="/js/delete-access.js?v=20261012-api-sync" defer></script>
 </head>
 <body class="modern-shell dashboard-bg issue-board-page gemba-kaizen-config-page" th:attr="data-can-delete-records=${canDeleteRecords},data-cloud-managed-edits=${cloudManagedEdits},data-can-edit-current-page=${canEditCurrentPage},data-username=${session.username != null ? session.username : ''}">
@@ -42,7 +43,7 @@
         <header class="top-header">
             <div class="header-left">
                 <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
-                <h1>Gemba Kaizen</h1>
+                <h1>Gemba Kaizen Reporting</h1>
             </div>
             <div class="header-right">
                 <div class="header-icon"><i class="fas fa-bell"></i><span class="notification-badge"></span></div>
@@ -53,8 +54,15 @@
         <div class="content-area">
             <section class="issue-board-card gk-config-table-card">
                 <div class="issue-board-title-row">
-                    <h2>Gemba Kaizen</h2>
                     <button data-requires-edit="true" type="button" id="gembaKaizenAddRecordBtn" class="issue-add-button"><i class="fas fa-plus"></i><span>Add New Kaizen</span></button>
+                </div>
+
+                <div class="config-record-toolbar">
+                    <label class="config-record-search"><i class="fas fa-search" aria-hidden="true"></i><input id="gembaKaizenConfigSearch" type="search" placeholder="Search" aria-label="Search Gemba Kaizen records"></label>
+                    <div class="config-record-actions">
+                        <button type="button" id="gembaKaizenExportBtn" class="config-export-csv"><i class="fas fa-download" aria-hidden="true"></i><span>CSV</span></button>
+                        <button type="button" id="gembaKaizenExportPdfBtn" class="config-export-pdf" data-export-format="pdf"><i class="far fa-file-pdf" aria-hidden="true"></i><span>PDF</span></button>
+                    </div>
                 </div>
 
                 <div class="gk-table-shell">
@@ -84,8 +92,6 @@
                     </table>
                 </div>
                 <div class="report-page-actions report-page-actions-footer">
-                    <button type="button" id="gembaKaizenExportBtn" class="issue-add-button"><i class="fas fa-file-csv"></i><span>Download</span></button>
-                    
                 </div>
             </section>
 
@@ -160,11 +166,12 @@
     </main>
 </div>
 
-<script src="/js/assignment-workflow.js?v=20261012-api-sync"></script><script src="/js/assignment-history.js?v=20261012-api-sync"></script><script src="/js/attachment-preview.js?v=20261012-api-sync"></script><script src="/js/gemba-kaizen-config.js?v=20261012-api-sync"></script>
+<script src="/js/assignment-workflow.js?v=20261012-api-sync"></script><script src="/js/assignment-history.js?v=20261012-api-sync"></script><script src="/js/attachment-preview.js?v=20261012-api-sync"></script><script src="/js/gemba-kaizen-config.js?v=20261226-reference-2"></script>
 
 <script src="/js/pdf-report.js?v=20261012-api-sync"></script>
 
-<script src="/js/report-export.js?v=20261012-api-sync"></script>
+<script src="/js/report-export.js?v=20261226-reference-2"></script>
+<script src="/js/configuration-table-reference.js?v=20261226-3"></script>
 <img src="/images/solvex-logo.png" class="solvex-watermark" alt="SolveX Watermark">
 <script src="/js/ui-shell.js?v=20261012-api-sync"></script>
     <script th:if="${canRunSync}" src="/js/data-sync.js?v=20261014-page-access"></script>

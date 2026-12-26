@@ -137,7 +137,7 @@
         modal.setAttribute('aria-hidden', 'true');
     }
 
-    function open(config) {
+    function open(config, preferredFormat) {
         ensureModal();
         var modal = document.getElementById('reportExportModal');
         modal._exportConfig = config;
@@ -146,7 +146,7 @@
         modal.querySelector('#reportExportFrom').value = '';
         modal.querySelector('#reportExportTo').value = '';
         modal.querySelector('input[name="reportExportMode"][value="month"]').checked = true;
-        modal.querySelector('input[name="reportExportFormat"][value="csv"]').checked = true;
+        modal.querySelector('input[name="reportExportFormat"][value="' + (preferredFormat === 'pdf' ? 'pdf' : 'csv') + '"]').checked = true;
         modal.querySelector('.report-export-month').hidden = false;
         modal.querySelector('.report-export-from').hidden = true;
         modal.querySelector('.report-export-to').hidden = true;

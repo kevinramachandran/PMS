@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="/css/dashboard.css?v=20261012-api-sync">
     <link rel="stylesheet" href="/css/issue-board.css?v=20261012-api-sync">
     <link rel="stylesheet" href="/css/gemba-reporting.css?v=20261012-api-sync">
-    <link rel="stylesheet" href="/css/ui-shell.css?v=20261012-api-sync">
+    <link rel="stylesheet" href="/css/ui-shell.css?v=20261226-nav-consistent">
     <link rel="stylesheet" href="/css/attachment-preview.css?v=20261012-api-sync">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -18,7 +18,7 @@
     <script src="/js/mobile-responsive.js?v=20261012-api-sync" defer></script>
     <link rel="stylesheet" href="/css/delete-access.css?v=20261012-api-sync">
     <script src="/js/delete-access.js?v=20261012-api-sync" defer></script>
-    <link rel="stylesheet" href="/css/gemba-reporting-iris.css?v=20261218-2">
+    <link rel="stylesheet" href="/css/gemba-reporting-iris.css?v=20261226-heading-cleanup">
     <link rel="stylesheet" href="/css/issue-reference-components.css?v=20261226-10">
 </head>
 <body class="modern-shell dashboard-bg issue-board-page gemba-reporting-page gemba-reporting-iris" th:attr="data-can-delete-records=${canDeleteRecords},data-can-edit-current-page=${canEditCurrentPage}">
@@ -41,7 +41,7 @@
         <header class="top-header">
             <div class="header-left">
                 <button type="button" class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-controls="sidebar"><span></span><span></span><span></span></button>
-                <h1>Gemba walk report</h1>
+                <h1>Gemba Walk Reporting</h1>
             </div>
             <div class="header-right">
                 <div class="sync-status" id="gembaReportingSyncStatus">Last synced: --:--:--</div>
@@ -74,7 +74,6 @@
             <section class="issue-board-card gw-report-card">
                 <div class="gw-section-title">
                     <div>
-                        <h2>Gemba Walk Report</h2>
                         <p id="gembaFilterSummary">All periods | 0 records</p>
                     </div>
                     <a data-requires-edit="true" href="/gemba-walk-config" class="issue-add-button" th:if="${session.canEditGembaWalkConfiguration}" data-edit-authorized="true">

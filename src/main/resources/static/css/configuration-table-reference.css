@@ -1,0 +1,256 @@
+/* Match the Issue Board's searchable, lightly bordered table presentation. */
+body.gemba-walk-config-page .gw-config-table thead th,
+body.abnormality-reporting-config-page .ar-table thead th,
+body.gemba-kaizen-config-page .gk-config-table thead th,
+body.carlex-config-page .carlex-table thead th,
+body[data-active-page="issue-board"] #issueBoardConfigTable thead th,
+body[data-active-page="gemba-schedule"] #gembaConfigTable thead th,
+body[data-active-page="training-schedule"] #trainingScheduleConfigTable thead th {
+    position: relative !important;
+    background: #f8fafc !important;
+    color: #344054 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #0b6b2e !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    padding-right: 38px !important;
+    line-height: 1.4 !important;
+    text-align: left;
+}
+
+body.gemba-walk-config-page .gw-config-table thead th:is(.sortable, .pms-global-sortable)::after,
+body.abnormality-reporting-config-page .ar-table thead th:is(.sortable, .pms-global-sortable)::after,
+body.gemba-kaizen-config-page .gk-config-table thead th:is(.sortable, .pms-global-sortable)::after,
+body.carlex-config-page .carlex-table thead th:is(.sortable, .pms-global-sortable)::after,
+body[data-active-page="issue-board"] #issueBoardConfigTable thead th:is(.sortable, .pms-global-sortable)::after,
+body[data-active-page="gemba-schedule"] #gembaConfigTable thead th:is(.sortable, .pms-global-sortable)::after,
+body[data-active-page="training-schedule"] #trainingScheduleConfigTable thead th:is(.sortable, .pms-global-sortable)::after {
+    right: 10px !important;
+    width: 12px;
+    text-align: center;
+    color: #64748b !important;
+}
+
+body.gemba-walk-config-page .gw-config-table tbody td,
+body.abnormality-reporting-config-page .ar-table tbody td,
+body.gemba-kaizen-config-page .gk-config-table tbody td,
+body.carlex-config-page .carlex-table tbody td,
+body[data-active-page="issue-board"] #issueBoardConfigTable tbody td,
+body[data-active-page="gemba-schedule"] #gembaConfigTable tbody td,
+body[data-active-page="training-schedule"] #trainingScheduleConfigTable tbody td {
+    border-color: #e5e7eb !important;
+    border-bottom-color: #eaecf0 !important;
+}
+
+body.gemba-walk-config-page .gw-config-table tbody tr:hover td,
+body.abnormality-reporting-config-page .ar-table tbody tr:hover td,
+body.gemba-kaizen-config-page .gk-config-table tbody tr:hover td,
+body.carlex-config-page .carlex-table tbody tr:hover td,
+body[data-active-page="issue-board"] #issueBoardConfigTable tbody tr:hover td,
+body[data-active-page="gemba-schedule"] #gembaConfigTable tbody tr:hover td,
+body[data-active-page="training-schedule"] #trainingScheduleConfigTable tbody tr:hover td {
+    background: #f8faff !important;
+}
+
+.config-record-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #eaecf0;
+    background: #fff;
+}
+
+.settings-config-record-toolbar {
+    justify-content: flex-end;
+    padding: 12px 14px;
+}
+
+#form-issue-board .issue-config-toolbar .config-record-actions {
+    margin-left: auto;
+}
+
+/* Keep Issue Board priority labels consistent across its report and editor views. */
+#form-issue-board #issueBoardConfigTable .ib-priority-pill {
+    display: inline-flex;
+    min-width: 64px;
+    justify-content: center;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-weight: 800;
+}
+
+#form-issue-board #issueBoardConfigTable .ib-priority-high {
+    background: #99f6e4;
+    color: #042f2e;
+}
+
+#form-issue-board #issueBoardConfigTable .ib-priority-medium {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+#form-issue-board #issueBoardConfigTable .ib-priority-low {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+#form-issue-board #issueBoardConfigTable .ib-priority-critical {
+    background: #0f172a;
+    color: #fff;
+}
+
+#form-issue-board .issue-config-title {
+    color: #111827 !important;
+}
+
+.config-record-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: min(380px, 100%);
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid #cdd5df;
+    border-radius: 8px;
+    background: #fff;
+    color: #667085;
+}
+
+.config-record-search:focus-within {
+    border-color: #98a2b3;
+    box-shadow: 0 0 0 3px #eaf0f6;
+}
+
+.config-record-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    color: #344054;
+    font: 14px "Segoe UI", Arial, sans-serif;
+}
+
+.config-record-search input::placeholder { color: #98a2b3; }
+
+.config-record-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.config-record-actions button {
+    min-height: 42px;
+    padding: 9px 14px !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    font: 600 13px "Segoe UI", Arial, sans-serif !important;
+    box-shadow: none !important;
+}
+
+.config-export-csv {
+    background: #2563eb !important;
+    color: #fff !important;
+}
+
+.config-export-csv:hover { background: #1d4ed8 !important; }
+
+.config-export-pdf {
+    background: #d0d5dd !important;
+    color: #1d2939 !important;
+}
+
+.config-export-pdf:hover { background: #bfc5ce !important; }
+
+/* Use blue for create/save actions and neutral gray for sync/export controls. */
+body.gemba-walk-config-page .issue-add-button,
+body.abnormality-reporting-config-page .issue-add-button,
+body.gemba-kaizen-config-page .issue-add-button,
+body.carlex-config-page .issue-add-button {
+    border-color: #2563eb !important;
+    background: #2563eb !important;
+    color: #fff !important;
+}
+
+body.gemba-walk-config-page .issue-add-button:hover,
+body.abnormality-reporting-config-page .issue-add-button:hover,
+body.gemba-kaizen-config-page .issue-add-button:hover,
+body.carlex-config-page .issue-add-button:hover {
+    border-color: #1d4ed8 !important;
+    background: #1d4ed8 !important;
+}
+
+body.modern-shell #form-gemba-schedule .btn-primary {
+    border-color: #2563eb !important;
+    background: #2563eb !important;
+}
+
+body.modern-shell #form-training-schedule .btn-primary {
+    border-color: #2563eb !important;
+    background: #2563eb !important;
+}
+
+body.modern-shell #form-gemba-schedule .btn-primary:hover {
+    border-color: #1d4ed8 !important;
+    background: #1d4ed8 !important;
+}
+
+body.modern-shell #form-training-schedule .btn-primary:hover {
+    border-color: #1d4ed8 !important;
+    background: #1d4ed8 !important;
+}
+
+body.carlex-config-page .carlex-drawer-footer .btn-primary {
+    border-color: #2563eb !important;
+    background: #2563eb !important;
+}
+
+body.carlex-config-page .carlex-drawer-footer .btn-primary:hover {
+    border-color: #1d4ed8 !important;
+    background: #1d4ed8 !important;
+}
+
+body.gemba-walk-config-page .data-sync-trigger,
+body.abnormality-reporting-config-page .data-sync-trigger,
+body.gemba-kaizen-config-page .data-sync-trigger,
+body.carlex-config-page .data-sync-trigger {
+    min-height: 40px;
+    border: 1px solid #d0d5dd !important;
+    border-radius: 8px !important;
+    background: #d0d5dd !important;
+    color: #1d2939 !important;
+    box-shadow: none !important;
+    font-weight: 600;
+}
+
+body.gemba-walk-config-page .data-sync-trigger:hover,
+body.abnormality-reporting-config-page .data-sync-trigger:hover,
+body.gemba-kaizen-config-page .data-sync-trigger:hover,
+body.carlex-config-page .data-sync-trigger:hover {
+    border-color: #bfc5ce !important;
+    background: #bfc5ce !important;
+    color: #101828 !important;
+}
+
+@media (max-width: 760px) {
+    .config-record-toolbar {
+        flex-wrap: wrap;
+        justify-content: stretch;
+    }
+
+    .config-record-search {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .config-record-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

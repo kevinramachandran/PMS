@@ -505,7 +505,7 @@ $(function() {
         openDrawer(null);
     });
 
-    $('#gembaWalkExportBtn').on('click', function() {
+    $('#gembaWalkExportBtn, #gembaWalkExportPdfBtn').on('click', function() {
         window.ReportExport.open({
             title: 'Gemba Walk', filename: 'gemba-walk', records: function() { return records; },
             dateValue: function(record) { return record.dateOfLeadershipSafetyWalkConducted; },
@@ -518,7 +518,7 @@ $(function() {
                 { label: 'Responsibility', value: function(r) { return r.responsibility; } }, { label: 'Observations', value: function(r) { return window.ReportExport.text(r.observations); } },
                 { label: 'Final Comments', value: function(r) { return r.finalComments; } }
             ]
-        });
+        }, $(this).data('exportFormat') || 'csv');
     });
 
     $('#gembaWalkConfigRecordsBody').on('click', '.gw-edit-record', function() {

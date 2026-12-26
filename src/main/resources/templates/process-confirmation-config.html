@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/css/issue-board.css?v=20261012-api-sync">
     <link rel="stylesheet" href="/css/process-confirmation.css?v=20261012-api-sync">
     <link rel="stylesheet" href="/css/process-confirmation-config.css?v=20261012-api-sync">
-    <link rel="stylesheet" href="/css/ui-shell.css?v=20261012-api-sync">
+    <link rel="stylesheet" href="/css/ui-shell.css?v=20261226-nav-consistent">
     <link rel="stylesheet" href="/css/attachment-preview.css?v=20261012-api-sync">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <link rel="stylesheet" href="/css/assignment-workflow.css?v=20261012-api-sync">
@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="/css/mobile-responsive.css?v=20261012-api-sync">
     <script src="/js/mobile-responsive.js?v=20261012-api-sync" defer></script>
     <link rel="stylesheet" href="/css/delete-access.css?v=20261012-api-sync">
+    <link rel="stylesheet" href="/css/configuration-table-reference.css?v=20261226-button-colors">
     <script src="/js/delete-access.js?v=20261012-api-sync" defer></script>
 </head>
 <body class="modern-shell dashboard-bg carlex-config-page" th:attr="data-can-delete-records=${canDeleteRecords},data-cloud-managed-edits=${cloudManagedEdits},data-can-edit-current-page=${canEditCurrentPage}">
@@ -43,6 +44,13 @@
                             <button data-requires-edit="true" type="button" id="carlexAddBtn" class="issue-add-button"><i class="fas fa-plus"></i><span>Add confirmation</span></button>
                         </div>
                     </div>
+                    <div class="config-record-toolbar">
+                        <label class="config-record-search"><i class="fas fa-search" aria-hidden="true"></i><input id="carlexConfigSearch" type="search" placeholder="Search" aria-label="Search process confirmation records"></label>
+                        <div class="config-record-actions">
+                            <button type="button" id="carlexExportBtn" class="config-export-csv"><i class="fas fa-download" aria-hidden="true"></i><span>CSV</span></button>
+                            <button type="button" id="carlexExportPdfBtn" class="config-export-pdf" data-export-format="pdf"><i class="far fa-file-pdf" aria-hidden="true"></i><span>PDF</span></button>
+                        </div>
+                    </div>
                     <div class="carlex-table-wrap">
                         <table class="carlex-table">
                             <thead>
@@ -52,7 +60,6 @@
                         </table>
                     </div>
                     <div class="report-page-actions report-page-actions-footer">
-                        <button type="button" id="carlexExportBtn" class="issue-add-button"><i class="fas fa-download"></i><span>Download</span></button>
                     </div>
                 </section>
             </div>
@@ -60,13 +67,14 @@
 </div>
 <div id="carlexBackdrop" class="carlex-backdrop" aria-hidden="true"></div>
 <form id="carlexForm" class="carlex-drawer" role="dialog" aria-modal="true" aria-labelledby="carlexDrawerTitle" aria-describedby="carlexDrawerDescription" aria-hidden="true"><div class="carlex-drawer-header"><div class="carlex-drawer-heading"><span class="carlex-drawer-icon" aria-hidden="true"><i class="fas fa-file-lines"></i></span><div><h2 id="carlexDrawerTitle">Add CarlEX Process Confirmation</h2><p id="carlexDrawerDescription">Enter observations and confirmation details for the selected process.</p></div></div><button type="button" id="carlexCloseBtn" class="carlex-close" aria-label="Close"><i class="fas fa-times"></i></button></div><div class="carlex-drawer-body"><input type="hidden" id="carlexId"><div class="carlex-form-grid" id="carlexFields"></div></div><div class="carlex-drawer-footer"><div id="carlexMessage" class="form-message" role="alert" aria-live="assertive" tabindex="-1"></div><button type="button" id="carlexCancelBtn" class="btn btn-secondary">Cancel</button><button data-requires-edit="true" type="submit" id="carlexSaveBtn" class="btn btn-primary"><i class="fas fa-save"></i> Save confirmation</button></div></form>
-<script src="/js/assignment-workflow.js?v=20261012-api-sync"></script><script src="/js/assignment-history.js?v=20261012-api-sync"></script><script src="/js/attachment-preview.js?v=20261012-api-sync"></script><script src="/js/process-confirmation-config.js?v=20261012-api-sync"></script><script src="/js/ui-shell.js?v=20261012-api-sync"></script>
+<script src="/js/assignment-workflow.js?v=20261012-api-sync"></script><script src="/js/assignment-history.js?v=20261012-api-sync"></script><script src="/js/attachment-preview.js?v=20261012-api-sync"></script><script src="/js/process-confirmation-config.js?v=20261226-reference-2"></script><script src="/js/ui-shell.js?v=20261012-api-sync"></script>
     <script th:if="${canRunSync}" src="/js/data-sync.js?v=20261014-page-access"></script>
 <script src="/js/master-cloud-routing.js?v=20261012-api-sync"></script>
 
 <script src="/js/pdf-report.js?v=20261012-api-sync"></script>
 
-<script src="/js/report-export.js?v=20261012-api-sync"></script>
+<script src="/js/report-export.js?v=20261226-reference-2"></script>
+<script src="/js/configuration-table-reference.js?v=20261226-3"></script>
 </body>
 </html>
 

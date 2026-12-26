@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abnormality - Carlsberg Brewery</title>
+    <title>Abnormality Reporting - Carlsberg Brewery</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
     <link rel="stylesheet" href="/css/dashboard.css?v=20261012-api-sync">
     <link rel="stylesheet" href="/css/issue-board.css?v=20261012-api-sync">
-    <link rel="stylesheet" href="/css/ui-shell.css?v=20261012-api-sync">
+    <link rel="stylesheet" href="/css/ui-shell.css?v=20261226-nav-consistent">
     <link rel="stylesheet" href="/css/attachment-preview.css?v=20261012-api-sync">
     <link rel="stylesheet" href="/css/abnormality-reporting-config.css?v=20261012-api-sync">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="/css/mobile-responsive.css?v=20261012-api-sync">
     <script src="/js/mobile-responsive.js?v=20261012-api-sync" defer></script>
     <link rel="stylesheet" href="/css/delete-access.css?v=20261012-api-sync">
+    <link rel="stylesheet" href="/css/configuration-table-reference.css?v=20261226-button-colors">
     <script src="/js/delete-access.js?v=20261012-api-sync" defer></script>
 </head>
 <body class="modern-shell dashboard-bg abnormality-reporting-config-page" th:attr="data-can-delete-records=${canDeleteRecords},data-cloud-managed-edits=${cloudManagedEdits},data-can-edit-current-page=${canEditCurrentPage},data-username=${session.username != null ? session.username : ''}">
@@ -45,7 +46,7 @@
                 <button id="sidebarToggle" class="sidebar-toggle-btn" type="button" aria-label="Toggle sidebar">
                     <i class="fas fa-bars"></i>
                 </button>
-                <h1>Abnormality</h1>
+                <h1>Abnormality Reporting</h1>
             </div>
             <div class="header-right">
                 <div class="header-icon"><i class="fas fa-bell"></i><span class="notification-badge"></span></div>
@@ -56,8 +57,14 @@
         <div class="content-area">
             <section class="ar-card ar-config-table-card">
                 <div class="issue-board-title-row">
-                    <h2>Abnormality report</h2>
                     <button data-requires-edit="true" type="button" id="addAbnormalityReportingBtn" class="issue-add-button"><i class="fas fa-plus"></i><span>Add New Report</span></button>
+                </div>
+                <div class="config-record-toolbar">
+                    <label class="config-record-search"><i class="fas fa-search" aria-hidden="true"></i><input id="abnormalityReportingConfigSearch" type="search" placeholder="Search" aria-label="Search abnormality records"></label>
+                    <div class="config-record-actions">
+                        <button type="button" id="abnormalityExportBtn" class="config-export-csv"><i class="fas fa-download" aria-hidden="true"></i><span>CSV</span></button>
+                        <button type="button" id="abnormalityExportPdfBtn" class="config-export-pdf" data-export-format="pdf"><i class="far fa-file-pdf" aria-hidden="true"></i><span>PDF</span></button>
+                    </div>
                 </div>
                 <div class="ar-table-wrap">
                     <table class="ar-table">
@@ -88,8 +95,6 @@
                     </table>
                 </div>
                 <div class="report-page-actions report-page-actions-footer">
-                    <button type="button" id="abnormalityExportBtn" class="issue-add-button"><i class="fas fa-file-csv"></i><span>Download</span></button>
-                    
                 </div>
             </section>
 
@@ -190,11 +195,12 @@
     </main>
 </div>
 
-<script src="/js/assignment-workflow.js?v=20261012-api-sync"></script><script src="/js/assignment-history.js?v=20261012-api-sync"></script><script src="/js/attachment-preview.js?v=20261012-api-sync"></script><script src="/js/abnormality-reporting-config.js?v=20261012-api-sync"></script>
+<script src="/js/assignment-workflow.js?v=20261012-api-sync"></script><script src="/js/assignment-history.js?v=20261012-api-sync"></script><script src="/js/attachment-preview.js?v=20261012-api-sync"></script><script src="/js/abnormality-reporting-config.js?v=20261226-reference-2"></script>
 
 <script src="/js/pdf-report.js?v=20261012-api-sync"></script>
 
-<script src="/js/report-export.js?v=20261012-api-sync"></script>
+<script src="/js/report-export.js?v=20261226-reference-2"></script>
+<script src="/js/configuration-table-reference.js?v=20261226-3"></script>
 <img src="/images/solvex-logo.png" class="solvex-watermark" alt="SolveX Watermark">
 <script src="/js/ui-shell.js?v=20261012-api-sync"></script>
     <script th:if="${canRunSync}" src="/js/data-sync.js?v=20261014-page-access"></script>
