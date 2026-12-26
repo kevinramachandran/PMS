@@ -29,3 +29,350 @@ body.gemba-kaizen-iris .gk-record-table thead th:nth-child(8){min-width:150px!im
 body.gemba-kaizen-iris .gk-record-table thead th:nth-child(9){min-width:220px!important}
 body.gemba-kaizen-iris .gk-record-table thead th:nth-child(10){min-width:120px!important}
 body.gemba-kaizen-iris .gk-record-table thead th:nth-child(12){min-width:150px!important}
+
+/* Match the Issue Board table treatment across the five operational pages. */
+body.gemba-schedule-iris .pdf-export-btn,
+body.gemba-reporting-iris .pdf-export-btn,
+body.training-schedule-iris .pdf-export-btn,
+body.abnormality-reporting-iris .pdf-export-btn,
+body.gemba-kaizen-iris .pdf-export-btn {
+    background: #ccc !important;
+    border-color: #ccc !important;
+    color: #1f2937 !important;
+    border-radius: 6px !important;
+}
+body.gemba-schedule-iris .pdf-export-btn:hover,
+body.gemba-reporting-iris .pdf-export-btn:hover,
+body.training-schedule-iris .pdf-export-btn:hover,
+body.abnormality-reporting-iris .pdf-export-btn:hover,
+body.gemba-kaizen-iris .pdf-export-btn:hover {
+    background: #bfc5ce !important;
+    border-color: #bfc5ce !important;
+}
+
+body.gemba-schedule-iris table,
+body.gemba-reporting-iris table,
+body.training-schedule-iris table,
+body.abnormality-reporting-iris table,
+body.gemba-kaizen-iris table {
+    border-collapse: collapse;
+    color: #344054;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+body.gemba-schedule-iris table thead th,
+body.gemba-reporting-iris table thead th,
+body.training-schedule-iris table thead th,
+body.abnormality-reporting-iris table thead th,
+body.gemba-kaizen-iris table thead th {
+    background: #f8fafc !important;
+    color: #475467 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #eaecf0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.42 !important;
+    letter-spacing: .03em;
+    text-transform: none !important;
+    text-align: left;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    padding: 10px 34px 10px 10px !important;
+    position: relative;
+}
+body.gemba-schedule-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable),
+body.gemba-reporting-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable),
+body.training-schedule-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable),
+body.abnormality-reporting-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable),
+body.gemba-kaizen-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable) {
+    padding-right: 38px !important;
+}
+body.gemba-schedule-iris table thead th:hover,
+body.gemba-reporting-iris table thead th:hover,
+body.training-schedule-iris table thead th:hover,
+body.abnormality-reporting-iris table thead th:hover,
+body.gemba-kaizen-iris table thead th:hover {
+    background: #f1f5f9 !important;
+}
+body.gemba-schedule-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable):hover,
+body.gemba-reporting-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable):hover,
+body.training-schedule-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable):hover,
+body.abnormality-reporting-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable):hover,
+body.gemba-kaizen-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable):hover {
+    background: #f1f5f9 !important;
+}
+body.gemba-schedule-iris table thead th:is(.sortable,.pms-global-sortable)::after,
+body.gemba-reporting-iris table thead th:is(.sortable,.pms-global-sortable)::after,
+body.training-schedule-iris table thead th:is(.sortable,.pms-global-sortable)::after,
+body.abnormality-reporting-iris table thead th:is(.sortable,.pms-global-sortable)::after,
+body.gemba-kaizen-iris table thead th:is(.sortable,.pms-global-sortable)::after {
+    right: 10px !important;
+    color: #667085 !important;
+    opacity: 1 !important;
+    font-size: 10px !important;
+}
+body.gemba-schedule-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable)::after,
+body.gemba-reporting-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable)::after,
+body.training-schedule-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable)::after,
+body.abnormality-reporting-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable)::after,
+body.gemba-kaizen-iris:not(.login-page) table thead th:is(.sortable,.pms-global-sortable)::after {
+    color: #667085 !important;
+    opacity: 1 !important;
+}
+body.gemba-schedule-iris table thead th:is(.pms-sort-asc,.sort-asc)::after,
+body.gemba-reporting-iris table thead th:is(.pms-sort-asc,.sort-asc)::after,
+body.training-schedule-iris table thead th:is(.pms-sort-asc,.sort-asc)::after,
+body.abnormality-reporting-iris table thead th:is(.pms-sort-asc,.sort-asc)::after,
+body.gemba-kaizen-iris table thead th:is(.pms-sort-asc,.sort-asc)::after,
+body.gemba-schedule-iris table thead th:is(.pms-sort-desc,.sort-desc)::after,
+body.gemba-reporting-iris table thead th:is(.pms-sort-desc,.sort-desc)::after,
+body.training-schedule-iris table thead th:is(.pms-sort-desc,.sort-desc)::after,
+body.abnormality-reporting-iris table thead th:is(.pms-sort-desc,.sort-desc)::after,
+body.gemba-kaizen-iris table thead th:is(.pms-sort-desc,.sort-desc)::after {
+    color: #2563eb !important;
+}
+body.gemba-schedule-iris:not(.login-page) table thead th:is(.pms-sort-asc,.sort-asc,.pms-sort-desc,.sort-desc)::after,
+body.gemba-reporting-iris:not(.login-page) table thead th:is(.pms-sort-asc,.sort-asc,.pms-sort-desc,.sort-desc)::after,
+body.training-schedule-iris:not(.login-page) table thead th:is(.pms-sort-asc,.sort-asc,.pms-sort-desc,.sort-desc)::after,
+body.abnormality-reporting-iris:not(.login-page) table thead th:is(.pms-sort-asc,.sort-asc,.pms-sort-desc,.sort-desc)::after,
+body.gemba-kaizen-iris:not(.login-page) table thead th:is(.pms-sort-asc,.sort-asc,.pms-sort-desc,.sort-desc)::after {
+    color: #2563eb !important;
+}
+body.gemba-schedule-iris table tbody td,
+body.gemba-reporting-iris table tbody td,
+body.training-schedule-iris table tbody td,
+body.abnormality-reporting-iris table tbody td,
+body.gemba-kaizen-iris table tbody td {
+    color: #344054;
+    border-color: #e5e7eb !important;
+    border-bottom-color: #eaecf0 !important;
+    padding: 8px 10px !important;
+    font-size: 13px;
+    line-height: 1.42;
+}
+body.gemba-schedule-iris table tbody tr:nth-child(even) td,
+body.gemba-reporting-iris table tbody tr:nth-child(even) td,
+body.training-schedule-iris table tbody tr:nth-child(even) td,
+body.abnormality-reporting-iris table tbody tr:nth-child(even) td,
+body.gemba-kaizen-iris table tbody tr:nth-child(even) td {
+    background: #f9fafb !important;
+}
+body.gemba-schedule-iris table tbody tr:hover td,
+body.gemba-reporting-iris table tbody tr:hover td,
+body.training-schedule-iris table tbody tr:hover td,
+body.abnormality-reporting-iris table tbody tr:hover td,
+body.gemba-kaizen-iris table tbody tr:hover td {
+    background: #f8faff !important;
+}
+body.gemba-schedule-iris .gemba-table-wrap,
+body.gemba-reporting-iris .issue-table-wrap,
+body.training-schedule-iris .ts-table-wrap,
+body.abnormality-reporting-iris .issue-table-wrap,
+body.gemba-kaizen-iris .issue-table-wrap {
+    scrollbar-color: #cbd5e1 #f8fafc;
+}
+
+/* Page-table selectors outrank each page's earlier green-header declarations. */
+body.gemba-schedule-iris .gemba-table thead th,
+body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) thead th,
+body.training-schedule-iris .ts-table thead th,
+body.abnormality-reporting-iris :is(.ar-record-table,.ar-summary-table table) thead th,
+body.gemba-kaizen-iris :is(.gk-record-table,.gk-summary-table table) thead th {
+    background: #f8fafc !important;
+    color: #475467 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #eaecf0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.42 !important;
+    letter-spacing: .03em;
+    text-transform: none !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    padding: 10px 38px 10px 10px !important;
+}
+body.gemba-schedule-iris .gemba-table thead th:hover,
+body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) thead th:hover,
+body.training-schedule-iris .ts-table thead th:hover,
+body.abnormality-reporting-iris :is(.ar-record-table,.ar-summary-table table) thead th:hover,
+body.gemba-kaizen-iris :is(.gk-record-table,.gk-summary-table table) thead th:hover {
+    background: #f1f5f9 !important;
+}
+body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) thead th,
+body.abnormality-reporting-iris :is(.ar-record-table,.ar-summary-table table) thead th,
+body.gemba-kaizen-iris :is(.gk-record-table,.gk-summary-table table) thead th {
+    text-align: left !important;
+}
+body.gemba-kaizen-iris .gk-record-table thead th {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    box-sizing: border-box !important;
+    padding-right: 46px !important;
+    vertical-align: middle !important;
+}
+body.gemba-schedule-iris .gemba-table tbody td,
+body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) tbody td,
+body.training-schedule-iris .ts-table tbody td,
+body.abnormality-reporting-iris :is(.ar-record-table,.ar-summary-table table) tbody td,
+body.gemba-kaizen-iris :is(.gk-record-table,.gk-summary-table table) tbody td {
+    padding: 8px 10px !important;
+    font-size: 13px !important;
+    line-height: 1.42 !important;
+    color: #344054 !important;
+    border-color: #e5e7eb !important;
+    border-bottom-color: #eaecf0 !important;
+}
+body.gemba-schedule-iris .gemba-table tbody tr:nth-child(even) td,
+body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) tbody tr:nth-child(even) td,
+body.training-schedule-iris .ts-table tbody tr:nth-child(even) td,
+body.abnormality-reporting-iris :is(.ar-record-table,.ar-summary-table table) tbody tr:nth-child(even) td,
+body.gemba-kaizen-iris :is(.gk-record-table,.gk-summary-table table) tbody tr:nth-child(even) td {
+    background: #f9fafb !important;
+}
+body.gemba-schedule-iris .gemba-table tbody tr:hover td,
+body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) tbody tr:hover td,
+body.training-schedule-iris .ts-table tbody tr:hover td,
+body.abnormality-reporting-iris :is(.ar-record-table,.ar-summary-table table) tbody tr:hover td,
+body.gemba-kaizen-iris :is(.gk-record-table,.gk-summary-table table) tbody tr:hover td {
+    background: #f8faff !important;
+}
+body.gemba-kaizen-iris .gk-record-table thead th:is(.sortable,.pms-global-sortable)::after {
+    color: #667085 !important;
+}
+body.gemba-kaizen-iris .gk-record-table thead th:is(.pms-sort-asc,.sort-asc,.pms-sort-desc,.sort-desc)::after {
+    color: #2563eb !important;
+}
+
+/* Let multi-word labels wrap at spaces and keep the sort control in its own gutter. */
+body.gemba-schedule-iris .gemba-table thead th,
+body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) thead th,
+body.training-schedule-iris .ts-table thead th,
+body.abnormality-reporting-iris :is(.ar-record-table,.ar-summary-table table) thead th,
+body.gemba-kaizen-iris :is(.gk-record-table,.gk-summary-table table) thead th,
+body.process-confirmation-iris :is(.pc-records-table,.pc-record-table,.pc-summary-table table,.pc-score-table,.pc-table) thead th {
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    padding-right: 42px !important;
+    vertical-align: middle;
+}
+body.gemba-schedule-iris .gemba-table thead th:is(.sortable,.pms-global-sortable),
+body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) thead th:is(.sortable,.pms-global-sortable),
+body.training-schedule-iris .ts-table thead th:is(.sortable,.pms-global-sortable),
+body.abnormality-reporting-iris :is(.ar-record-table,.ar-summary-table table) thead th:is(.sortable,.pms-global-sortable),
+body.gemba-kaizen-iris :is(.gk-record-table,.gk-summary-table table) thead th:is(.sortable,.pms-global-sortable),
+body.process-confirmation-iris :is(.pc-records-table,.pc-record-table,.pc-summary-table table,.pc-score-table,.pc-table) thead th:is(.sortable,.pms-global-sortable) {
+    position: relative !important;
+    padding-right: 42px !important;
+}
+body.gemba-schedule-iris .gemba-table thead th:is(.sortable,.pms-global-sortable)::after,
+body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) thead th:is(.sortable,.pms-global-sortable)::after,
+body.training-schedule-iris .ts-table thead th:is(.sortable,.pms-global-sortable)::after,
+body.abnormality-reporting-iris :is(.ar-record-table,.ar-summary-table table) thead th:is(.sortable,.pms-global-sortable)::after,
+body.gemba-kaizen-iris :is(.gk-record-table,.gk-summary-table table) thead th:is(.sortable,.pms-global-sortable)::after,
+body.process-confirmation-iris :is(.pc-records-table,.pc-record-table,.pc-summary-table table,.pc-score-table,.pc-table) thead th:is(.sortable,.pms-global-sortable)::after {
+    right: 12px !important;
+    color: #667085 !important;
+    opacity: 1 !important;
+    font-size: 10px !important;
+}
+body.gemba-schedule-iris .gemba-table thead th:is(.pms-sort-asc,.sort-asc,.pms-sort-desc,.sort-desc)::after,
+body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) thead th:is(.pms-sort-asc,.sort-asc,.pms-sort-desc,.sort-desc)::after,
+body.training-schedule-iris .ts-table thead th:is(.pms-sort-asc,.sort-asc,.pms-sort-desc,.sort-desc)::after,
+body.abnormality-reporting-iris :is(.ar-record-table,.ar-summary-table table) thead th:is(.pms-sort-asc,.sort-asc,.pms-sort-desc,.sort-desc)::after,
+body.gemba-kaizen-iris :is(.gk-record-table,.gk-summary-table table) thead th:is(.pms-sort-asc,.sort-asc,.pms-sort-desc,.sort-desc)::after,
+body.process-confirmation-iris :is(.pc-records-table,.pc-record-table,.pc-summary-table table,.pc-score-table,.pc-table) thead th:is(.pms-sort-asc,.sort-asc,.pms-sort-desc,.sort-desc)::after {
+    color: #2563eb !important;
+}
+
+/* The green title bands on these records sections follow the Issue Board's white toolbar. */
+body.gemba-reporting-iris :is(.gw-section-title,.issue-board-title-row),
+body.abnormality-reporting-iris :is(.ar-section-title,.issue-board-title-row),
+body.gemba-kaizen-iris :is(.gk-section-title,.issue-board-title-row),
+body.process-confirmation-iris :is(.pc-section-title,.pc-page-toolbar) {
+    background: #fff !important;
+    color: #344054 !important;
+    border-bottom: 1px solid #eaecf0 !important;
+}
+body.gemba-reporting-iris :is(.gw-section-title,.issue-board-title-row) h2,
+body.gemba-reporting-iris :is(.gw-section-title,.issue-board-title-row) p,
+body.abnormality-reporting-iris :is(.ar-section-title,.issue-board-title-row) h2,
+body.abnormality-reporting-iris :is(.ar-section-title,.issue-board-title-row) p,
+body.gemba-kaizen-iris :is(.gk-section-title,.issue-board-title-row) h2,
+body.gemba-kaizen-iris :is(.gk-section-title,.issue-board-title-row) p,
+body.process-confirmation-iris :is(.pc-section-title,.pc-page-toolbar) h2,
+body.process-confirmation-iris :is(.pc-section-title,.pc-page-toolbar) p {
+    color: #344054 !important;
+}
+body.process-confirmation-iris .pc-page-toolbar {
+    padding: 16px 20px !important;
+}
+body.process-confirmation-iris .carlex-records-card .pc-page-toolbar {
+    background: #fff !important;
+    color: #344054 !important;
+    border-bottom: 1px solid #eaecf0 !important;
+}
+body.process-confirmation-iris .carlex-records-card .pc-page-toolbar h2 {
+    color: #344054 !important;
+}
+/* Win against the page's legacy green records-toolbar rules. */
+body.process-confirmation-iris .pc-card.carlex-records-card.pc-detail-card > .pc-page-toolbar {
+    background: #fff !important;
+    color: #344054 !important;
+    border-bottom: 1px solid #eaecf0 !important;
+}
+body.process-confirmation-iris .pc-card.carlex-records-card.pc-detail-card > .pc-page-toolbar h2 {
+    color: #344054 !important;
+}
+body.process-confirmation-iris .pc-page-toolbar .issue-search {
+    border-color: #cdd5df !important;
+}
+body.process-confirmation-iris :is(.pc-records-table,.pc-record-table,.pc-summary-table table,.pc-score-table,.pc-table) thead th {
+    background: #f8fafc !important;
+    color: #475467 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #eaecf0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.42 !important;
+    letter-spacing: .03em;
+    text-transform: none !important;
+}
+body.process-confirmation-iris :is(.pc-records-table,.pc-record-table,.pc-summary-table table,.pc-score-table,.pc-table) thead th:hover {
+    background: #f1f5f9 !important;
+}
+body.process-confirmation-iris :is(.pc-records-table,.pc-record-table,.pc-summary-table table,.pc-score-table,.pc-table) tbody td {
+    padding: 8px 10px !important;
+    font-size: 13px !important;
+    line-height: 1.42 !important;
+    color: #344054 !important;
+    border-color: #e5e7eb !important;
+    border-bottom-color: #eaecf0 !important;
+}
+body.process-confirmation-iris :is(.pc-records-table,.pc-record-table,.pc-summary-table table,.pc-score-table,.pc-table) tbody tr:nth-child(even) td {
+    background: #f9fafb !important;
+}
+body.process-confirmation-iris :is(.pc-records-table,.pc-record-table,.pc-summary-table table,.pc-score-table,.pc-table) tbody tr:hover td {
+    background: #f8faff !important;
+}
+body.process-confirmation-iris .pdf-export-btn {
+    background: #ccc !important;
+    border-color: #ccc !important;
+    color: #1f2937 !important;
+    border-radius: 6px !important;
+}
+body.process-confirmation-iris .pdf-export-btn:hover {
+    background: #bfc5ce !important;
+    border-color: #bfc5ce !important;
+}
+body.gemba-schedule-iris .gemba-table thead th:is(.sortable,.pms-global-sortable):hover,
+body.gemba-reporting-iris :is(.gw-record-table,.gw-summary-table table) thead th:is(.sortable,.pms-global-sortable):hover,
+body.training-schedule-iris .ts-table thead th:is(.sortable,.pms-global-sortable):hover,
+body.abnormality-reporting-iris :is(.ar-record-table,.ar-summary-table table) thead th:is(.sortable,.pms-global-sortable):hover,
+body.gemba-kaizen-iris :is(.gk-record-table,.gk-summary-table table) thead th:is(.sortable,.pms-global-sortable):hover,
+body.process-confirmation-iris :is(.pc-records-table,.pc-record-table,.pc-summary-table table,.pc-score-table,.pc-table) thead th:is(.sortable,.pms-global-sortable):hover {
+    background: #f1f5f9 !important;
+}
