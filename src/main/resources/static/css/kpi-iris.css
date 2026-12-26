@@ -13,6 +13,7 @@ body.kpi-iris {
     background: var(--iris-workspace) !important;
     color: var(--iris-ink) !important;
     font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden !important;
     overflow-y: auto !important;
 }
 body.kpi-iris .sidebar {
@@ -141,9 +142,10 @@ body.kpi-iris .dashboard-main-fit-stage {
 }
 body.kpi-iris .dashboard-main {
     display: grid !important;
-    grid-template-columns: minmax(300px, 32%) minmax(0, 1fr) !important;
-    gap: 12px !important;
+    grid-template-columns: minmax(300px, 31%) minmax(0, 1fr) !important;
+    gap: 10px !important;
     align-items: start;
+    width: 100% !important;
 }
 body.kpi-iris .dashboard-left,
 body.kpi-iris .dashboard-right,
@@ -157,11 +159,11 @@ body.kpi-iris .dashboard-column {
 body.kpi-iris .dashboard-right {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 12px !important;
+    gap: 8px !important;
     align-items: start;
 }
 body.kpi-iris .dashboard-right::before { content: none; }
-body.kpi-iris .dashboard-column { gap: 16px; }
+body.kpi-iris .dashboard-column { gap: 6px; }
 body.kpi-iris .pms-deck-banner {
     padding: 15px 16px;
     background: var(--iris-green);
@@ -178,7 +180,7 @@ body.kpi-iris :is(.column-header, .daily-perf-header, .subsection-header) {
     background: #16a34a !important;
     color: #fff !important;
     border-radius: 8px;
-    font-size: 13px !important;
+    font-size: 10px !important;
     line-height: 1.4 !important;
     font-weight: 700;
     box-shadow: none !important;
@@ -263,8 +265,8 @@ body.kpi-iris .daily-perf-asof {
 body.kpi-iris :is(.daily-perf-header, .subsection-header) { margin: 14px 0 8px; }
 body.kpi-iris .chart-box {
     container-type: inline-size;
-    height: 254px !important;
-    min-height: 254px !important;
+    height: 104px !important;
+    min-height: 104px !important;
     margin: 0 !important;
     padding: 0 !important;
     overflow: hidden;
@@ -272,17 +274,17 @@ body.kpi-iris .chart-box {
 body.kpi-iris :is(.chart-title, .overview-header) {
     display: flex;
     align-items: center;
-    min-height: 52px;
+    min-height: 34px;
     height: auto !important;
     margin: 0;
-    padding: 12px 14px !important;
+    padding: 6px 8px !important;
     background: #0b6b2e !important;
     color: #fff !important;
     border-bottom: 1px solid #07582f;
     border-top: 3px solid #0b6b2e;
 }
 body.kpi-iris :is(.chart-title-text, .overview-title) {
-    font-size: 13px !important;
+    font-size: 10px !important;
     line-height: 1.4 !important;
     font-weight: 650;
     white-space: nowrap;
@@ -293,7 +295,7 @@ body.kpi-iris .chart-title {
     padding: 10px 8px !important;
 }
 body.kpi-iris .chart-title-text {
-    font-size: min(13px, 5cqw) !important;
+    font-size: min(10px, 5cqw) !important;
     overflow: visible;
     text-overflow: clip;
 }
@@ -325,6 +327,7 @@ body.kpi-iris .lsr-mini-board { grid-template-columns: repeat(5, minmax(48px, 1f
 body.kpi-iris .hs-mini-board { grid-template-columns: repeat(3, minmax(62px, 1fr)); overflow-x: auto; }
 body.kpi-iris .overview-month { color: #e2f2e8; font-size: 11px !important; }
 body.kpi-iris .overview-content { padding: 12px !important; font-size: 12px !important; }
+body.kpi-iris .enterprise-overview-card .overview-content { padding: 8px !important; }
 body.kpi-iris .dashboard-right .enterprise-overview-card.kpi-card {
     height: auto !important;
     min-height: 0 !important;

@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="/css/delete-access.css?v=20261012-api-sync">
     <script src="/js/delete-access.js?v=20261012-api-sync" defer></script>
     <link rel="stylesheet" href="/css/training-schedule-iris.css?v=20261220-2">
+    <link rel="stylesheet" href="/css/issue-reference-components.css?v=20261226-4">
 </head>
 <body class="modern-shell dashboard-bg training-schedule-iris" th:attr="data-can-delete-records=${canDeleteRecords},data-can-edit-current-page=${canEditCurrentPage}">
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -64,7 +65,7 @@
                     <table class="ts-table" id="trainingScheduleTable">
                         <thead>
                         <tr>
-                            <th class="sortable" data-sort-key="index">S.No</th>
+                            <th class="sortable" data-sort-key="index">#</th>
                             <th class="sortable" data-sort-key="trainingName">Name of the Training</th>
                             <th class="sortable" data-sort-key="targetAudience">Target Audience</th>
                             <th class="sortable" data-sort-key="trainer">Trainer</th>

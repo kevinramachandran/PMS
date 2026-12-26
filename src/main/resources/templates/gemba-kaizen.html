@@ -18,7 +18,8 @@
     <script src="/js/mobile-responsive.js?v=20261012-api-sync" defer></script>
     <link rel="stylesheet" href="/css/delete-access.css?v=20261012-api-sync">
     <script src="/js/delete-access.js?v=20261012-api-sync" defer></script>
-    <link rel="stylesheet" href="/css/gemba-kaizen-iris.css?v=20261221-1">
+    <link rel="stylesheet" href="/css/gemba-kaizen-iris.css?v=20261226-3">
+    <link rel="stylesheet" href="/css/issue-reference-components.css?v=20261226-8">
 </head>
 <body class="modern-shell dashboard-bg issue-board-page gemba-kaizen-page gemba-kaizen-iris" th:attr="data-can-delete-records=${canDeleteRecords},data-can-edit-current-page=${canEditCurrentPage}">
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -151,7 +152,7 @@
                     <table class="issue-table gk-record-table" id="gembaKaizenTable">
                         <thead>
                         <tr>
-                            <th>ID</th>
+                            <th>#</th>
                             <th>Name</th>
                             <th>Last Modified Time</th>
                             <th>Gemba Kaizen Provider Name</th>
