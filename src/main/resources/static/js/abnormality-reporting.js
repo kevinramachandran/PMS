@@ -430,10 +430,13 @@ $(function () {
             return;
         }
         $body.html(rows.map(function(record, index) {
+            const priorityValue = normalize(record.priority);
+            const priorityKey = lower(priorityValue);
+            const priorityClass = ['high', 'medium', 'low'].indexOf(priorityKey) >= 0 ? priorityKey : 'other';
             return '<tr>' +
                 '<td>' + (index + 1) + '</td>' +
                 '<td>' + escapeHtml(record.typeOfTag) + '</td>' +
-                '<td>' + escapeHtml(record.priority) + '</td>' +
+                '<td><span class="abnormality-priority-pill abnormality-priority-' + priorityClass + '">' + escapeHtml(priorityValue) + '</span></td>' +
                 '<td>' + escapeHtml(record.tagRaisedBy) + '</td>' +
                 '<td>' + escapeHtml(displayDate(record.dateRaised)) + '</td>' +
                 '<td>' + escapeHtml(record.shift) + '</td>' +

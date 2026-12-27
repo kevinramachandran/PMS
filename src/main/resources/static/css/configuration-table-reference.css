@@ -206,6 +206,16 @@ body.modern-shell #form-training-schedule .btn-primary:hover {
     background: #1d4ed8 !important;
 }
 
+body.modern-shell #saveIssueBoardBtn {
+    border-color: #2563eb !important;
+    background: #2563eb !important;
+}
+
+body.modern-shell #saveIssueBoardBtn:hover {
+    border-color: #1d4ed8 !important;
+    background: #1d4ed8 !important;
+}
+
 body.carlex-config-page .carlex-drawer-footer .btn-primary {
     border-color: #2563eb !important;
     background: #2563eb !important;

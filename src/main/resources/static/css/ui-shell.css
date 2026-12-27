@@ -10,6 +10,9 @@
 /* Keep the shared navigation consistent across all modern-shell pages. */
 body.modern-shell {
     --sidebar-width: 260px !important;
+    /* dashboard.css applies a legacy 90% page zoom; keep the shared shell at
+       the same scale as KPI and other modern-shell pages. */
+    zoom: 1 !important;
 }
 
 body {

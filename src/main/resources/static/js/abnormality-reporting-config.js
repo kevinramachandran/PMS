@@ -291,7 +291,7 @@ $(function () {
                 '<tr>' +
                 '<td>' + (index + 1) + '</td>' +
                 '<td>' + escapeHtml(record.typeOfTag) + '</td>' +
-                '<td><span class="ar-priority-pill">' + escapeHtml(record.priority) + '</span></td>' +
+                '<td><span class="ar-priority-pill" data-priority="' + escapeHtml(record.priority) + '">' + escapeHtml(record.priority) + '</span></td>' +
                 '<td>' + escapeHtml(record.tagRaisedBy) + '</td>' +
                 '<td>' + escapeHtml(displayDate(record.dateRaised)) + '</td>' +
                 '<td>' + escapeHtml(record.shift) + '</td>' +
